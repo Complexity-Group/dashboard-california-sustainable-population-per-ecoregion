@@ -21,6 +21,7 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step and no
 | `data/regions.js` | Population and capacity by land type for each region |
 | `data/shapes.js` | Map outlines |
 | `scripts/build_data.py` | Rebuilds both data files (optional) |
+| `source-files/` | The input data, with its origins and terms |
 
 ## Method
 
@@ -52,13 +53,10 @@ Forest, grazing and built-up land areas are still from the 2013 study. Tree nuts
 
 ## Rebuild the data
 
-    pip install numpy shapely pyproj rasterio rdata geonamescache
+    pip install numpy shapely pyproj rasterio
+    python scripts/build_data.py
 
-Put these files in a folder named `raw/`, then run `python scripts/build_data.py`:
-
-- `ContinentalUsEcoregion3.rda` from https://github.com/tomroh/ecoregions (in `data/`)
-- `gm_lc_v3_1_1.tif`, unzipped from https://github.com/globalmaps/gm_lc_v3
-- `states-10m.json` from the npm package `us-atlas`, version 3
+The script reads everything it needs from `source-files/`.
 
 ## Data credits
 
@@ -77,4 +75,4 @@ Check each provider's terms before commercial use.
 
 ## Research methods disclosure
 
-During the preparation of this update, the author, Complexity Group, used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with updating the statewide capacity, population and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this update, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with updating the statewide capacity, population and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
