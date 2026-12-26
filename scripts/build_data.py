@@ -16,10 +16,11 @@ from shapely.ops import polylabel, transform, unary_union
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
 
-STATE_POPULATION = 39.2e6
-# Statewide biocapacity in global hectares, Global Footprint Network (2008 data)
-BIOCAPACITY = {"cropland": 12_361_631, "forest": 9_933_040, "grazing": 2_836_741,
-               "fishing": 8_246_214, "built": 4_259_005}
+STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
+# Statewide biocapacity in global hectares, 2022. Complexity Group update of the Global
+# Footprint Network account: https://github.com/Complexity-Group/dashboard-california-ecological-footprint
+BIOCAPACITY = {"cropland": 13_715_820, "forest": 9_991_367, "grazing": 2_843_071,
+               "fishing": 6_679_392, "built": 4_802_486}
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
 # ASSUMPTION: weight given to partly productive land-cover classes
