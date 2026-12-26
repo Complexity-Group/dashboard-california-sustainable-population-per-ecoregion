@@ -6,10 +6,10 @@ window.REGIONS = [
   "people_now": 261755,
   "cropland_gha": 131692,
   "forest_gha": 905284,
-  "grazing_gha": 7744,
+  "grazing_gha": 7745,
   "fishing_gha": 2671757,
   "built_gha": 32076,
-  "capacity_gha": 3748553
+  "capacity_gha": 3748554
  },
  {
   "region": "Central Basin and Range",
@@ -20,8 +20,8 @@ window.REGIONS = [
   "forest_gha": 106548,
   "grazing_gha": 122251,
   "fishing_gha": 0,
-  "built_gha": 3845,
-  "capacity_gha": 457731
+  "built_gha": 3846,
+  "capacity_gha": 457732
  },
  {
   "region": "Mojave",
@@ -44,8 +44,8 @@ window.REGIONS = [
   "forest_gha": 827641,
   "grazing_gha": 7613,
   "fishing_gha": 0,
-  "built_gha": 6859,
-  "capacity_gha": 893389
+  "built_gha": 6860,
+  "capacity_gha": 893390
  },
  {
   "region": "Sierra Nevada",
@@ -56,8 +56,8 @@ window.REGIONS = [
   "forest_gha": 2602097,
   "grazing_gha": 187167,
   "fishing_gha": 0,
-  "built_gha": 23918,
-  "capacity_gha": 3049684
+  "built_gha": 23917,
+  "capacity_gha": 3049683
  },
  {
   "region": "Central foothills and coastal mountains",
@@ -65,11 +65,11 @@ window.REGIONS = [
   "epa_name": "Central California Foothills and Coastal Mountains",
   "people_now": 8989217,
   "cropland_gha": 2386742,
-  "forest_gha": 2020704,
-  "grazing_gha": 916143,
+  "forest_gha": 2020691,
+  "grazing_gha": 916136,
   "fishing_gha": 2337787,
-  "built_gha": 1101568,
-  "capacity_gha": 8762944
+  "built_gha": 1101567,
+  "capacity_gha": 8762923
  },
  {
   "region": "Central Valley",
@@ -77,11 +77,11 @@ window.REGIONS = [
   "epa_name": "Central California Valley",
   "people_now": 5706718,
   "cropland_gha": 8370749,
-  "forest_gha": 205510,
-  "grazing_gha": 357226,
+  "forest_gha": 205509,
+  "grazing_gha": 357227,
   "fishing_gha": 0,
-  "built_gha": 699320,
-  "capacity_gha": 9632805
+  "built_gha": 699319,
+  "capacity_gha": 9632804
  },
  {
   "region": "Klamath Mountains",
@@ -92,20 +92,20 @@ window.REGIONS = [
   "forest_gha": 2184945,
   "grazing_gha": 15417,
   "fishing_gha": 0,
-  "built_gha": 3195,
-  "capacity_gha": 2320235
+  "built_gha": 3194,
+  "capacity_gha": 2320234
  },
  {
   "region": "Southern California mountains",
   "epa_code": 8,
   "epa_name": "Southern California Mountains",
   "people_now": 121678,
-  "cropland_gha": 91899,
+  "cropland_gha": 91900,
   "forest_gha": 466242,
-  "grazing_gha": 154452,
+  "grazing_gha": 154459,
   "fishing_gha": 0,
-  "built_gha": 14910,
-  "capacity_gha": 727503
+  "built_gha": 14911,
+  "capacity_gha": 727512
  },
  {
   "region": "Northern Basin and Range",
@@ -113,35 +113,35 @@ window.REGIONS = [
   "epa_name": "Northern Basin and Range",
   "people_now": 509,
   "cropland_gha": 110064,
-  "forest_gha": 17794,
+  "forest_gha": 17793,
   "grazing_gha": 33809,
   "fishing_gha": 0,
   "built_gha": 62,
-  "capacity_gha": 161729
+  "capacity_gha": 161728
  },
  {
   "region": "Sonoran",
   "epa_code": 81,
   "epa_name": "Sonoran Basin and Range",
-  "people_now": 603616,
-  "cropland_gha": 808066,
+  "people_now": 603617,
+  "cropland_gha": 808065,
   "forest_gha": 8012,
   "grazing_gha": 200386,
   "fishing_gha": 0,
   "built_gha": 73969,
-  "capacity_gha": 1090433
+  "capacity_gha": 1090432
  },
  {
   "region": "Southern California coast",
   "epa_code": 85,
   "epa_name": "Southern California/Northern Baja Coast",
-  "people_now": 22257857,
+  "people_now": 22257858,
   "cropland_gha": 585359,
-  "forest_gha": 191040,
-  "grazing_gha": 123639,
+  "forest_gha": 191053,
+  "grazing_gha": 123640,
   "fishing_gha": 1669848,
-  "built_gha": 2727549,
-  "capacity_gha": 5297435
+  "built_gha": 2727548,
+  "capacity_gha": 5297448
  },
  {
   "region": "Eastern Cascades",
@@ -149,10 +149,10 @@ window.REGIONS = [
   "epa_name": "Eastern Cascades Slopes and Foothills",
   "people_now": 14440,
   "cropland_gha": 544440,
-  "forest_gha": 436524,
-  "grazing_gha": 87920,
+  "forest_gha": 436525,
+  "grazing_gha": 87919,
   "fishing_gha": 0,
-  "built_gha": 1769,
-  "capacity_gha": 1070653
+  "built_gha": 1770,
+  "capacity_gha": 1070654
  }
 ];
