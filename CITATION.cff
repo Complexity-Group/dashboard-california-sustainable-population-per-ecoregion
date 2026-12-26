@@ -1,0 +1,18 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: California Sustainable Population Ecoregion Capacity
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Garry
+    family-names: Sotnik
+    email: garry@complexitygroup.org
+    affiliation: Complexity Group
+    orcid: 'https://orcid.org/0000-0002-2422-1110'
+repository-code: >-
+  https://www.github.com/Complexity-Group/California-Sustainable-Population-Per-Ecoregion-Capacity
+license: GPL-3.0
