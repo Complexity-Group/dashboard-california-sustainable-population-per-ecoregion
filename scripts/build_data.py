@@ -1,20 +1,20 @@
-"""Rebuild data/regions.js and data/shapes.js. See README.md for the input files."""
+"""Rebuild data/regions.js and data/shapes.js from the files in source-files/."""
+import csv
+import gzip
 import json
 from pathlib import Path
 
-import geonamescache
 import numpy as np
 import rasterio
 import rasterio.features
-import rdata
 import shapely
 from pyproj import Transformer
 from rasterio.windows import from_bounds
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Point, Polygon, shape
 from shapely.ops import polylabel, transform, unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "raw"
+RAW = ROOT / "source-files"
 
 STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
 # Statewide biocapacity in global hectares, 2022. Complexity Group update of the Global
@@ -45,7 +45,7 @@ def polygons(geom):
 
 def load_states():
     """Return a function giving a state's outline by FIPS code."""
-    topo = json.loads((RAW / "states-10m.json").read_text())
+    topo = json.loads((RAW / "us_states.json").read_text())
     scale, shift = topo["transform"]["scale"], topo["transform"]["translate"]
     arcs = [np.cumsum(np.array(a), 0) * scale + shift for a in topo["arcs"]]
     to_albers = projector(4269, ALBERS)
@@ -67,18 +67,15 @@ def load_states():
 
 def load_regions():
     """EPA Level III ecoregions clipped to California: {code: (EPA name, geometry)}."""
-    keep = lambda obj, attrs: (obj, attrs)
-    classes = {**rdata.conversion.DEFAULT_CLASS_MAP,
-               **{c: keep for c in ("sf", "sfc", "sfc_POLYGON", "sfc_MULTIPOLYGON", "sfc_GEOMETRY")}}
-    parsed = rdata.parser.parse_file(RAW / "ContinentalUsEcoregion3.rda")
-    table = next(iter(rdata.conversion.convert(parsed, constructor_dict=classes).values()))[0]
+    table = json.loads(gzip.open(RAW / "ecoregions_california.geojson.gz").read())["features"]
 
     # Extend 8 km offshore so the EPA's own, finer coastline is kept
     state = load_states()
     clip = state("06").buffer(8000).difference(unary_union([state(f) for f in ("41", "32", "04")]))
     to_albers, parts, names = projector(EPA_CRS, ALBERS), {}, {}
-    for code, name, rings in zip(table["us_l3code"], table["us_l3name"], table["geometry"][0]):
-        poly = transform(to_albers, Polygon(rings[0], rings[1:]))
+    for row in table:
+        code, name = row["properties"]["us_l3code"], row["properties"]["us_l3name"]
+        poly = transform(to_albers, shape(row["geometry"]))
         if poly.intersects(clip):
             piece = poly.buffer(0).intersection(clip)
             if piece.area > 0:
@@ -91,10 +88,10 @@ def load_regions():
 def population(regions):
     """Assign each city to the region at (or nearest) its centre, scaled to the state total."""
     to_albers, totals = projector(4326, ALBERS), dict.fromkeys(regions, 0.0)
-    for c in geonamescache.GeonamesCache(min_city_population=500).get_cities().values():
-        if c["countrycode"] == "US" and c["admin1code"] == "CA":
-            pt = Point(*to_albers(c["longitude"], c["latitude"]))
-            totals[min(regions, key=lambda k: regions[k][1].distance(pt))] += c["population"]
+    with open(RAW / "cities_california.csv", encoding="utf-8", newline="") as f:
+        for c in csv.DictReader(f):
+            pt = Point(*to_albers(float(c["longitude"]), float(c["latitude"])))
+            totals[min(regions, key=lambda k: regions[k][1].distance(pt))] += int(c["population"])
     factor = STATE_POPULATION / sum(totals.values())
     return {k: v * factor for k, v in totals.items()}
 
@@ -102,7 +99,7 @@ def population(regions):
 def land_cover(regions):
     """Weighted area of cropland, forest and grazing land in each region (GLCNMO v3 classes)."""
     to_lonlat = projector(ALBERS, 4326)
-    with rasterio.open(RAW / "gm_lc_v3_1_1.tif") as src:
+    with rasterio.open(RAW / "land_cover_california.tif") as src:
         window = from_bounds(-124.6, 32.4, -114, 42.1, src.transform).round_offsets().round_lengths()
         cover, tf = src.read(1, window=window), src.window_transform(window)
     zones = rasterio.features.rasterize(
