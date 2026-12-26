@@ -8,11 +8,15 @@ message: >-
   metadata from this file.
 type: software
 authors:
+  - name: Complexity Group
+contact:
   - given-names: Garry
     family-names: Sotnik
     email: garry@complexitygroup.org
     affiliation: Complexity Group
     orcid: 'https://orcid.org/0000-0002-2422-1110'
+url: 'https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/'
 repository-code: >-
-  https://www.github.com/Complexity-Group/California-Sustainable-Population-Per-Ecoregion-Capacity
+  https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion
 license: GPL-3.0
+date-released: '2026-12-26'

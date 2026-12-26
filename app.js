@@ -1,6 +1,6 @@
 'use strict';
 // Starting slider values. Change these to change what the page opens with.
-const DEFAULTS = { reserve: 30, footprint: 2.8 };
+const DEFAULTS = { reserve: 30, footprint: 2.6 };
 const state = { ...DEFAULTS };
 
 const $$ = (q) => document.querySelectorAll(q);
@@ -9,7 +9,7 @@ const people = (n) => n >= 999500 ? (n / 1e6).toFixed(1) + 'M'
   : n >= 1e4 ? Math.round(n / 1e3) + 'K'
   : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n));
 const times = (r) => (r >= 10 ? r.toFixed(0) : r >= 0.1 ? r.toFixed(1) : r.toFixed(2)) + '×';
-const color = (r) => r < 0.5 ? '#2f73ad' : r < 1 ? '#9cc4e0' : r < 2 ? '#f3c9a8' : r < 5 ? '#dd7a50' : '#a3301f';
+const color = (r) => r < 0.5 ? '#3d5ea3' : r < 1 ? '#93abdf' : r < 2 ? '#efc384' : r < 5 ? '#c96f2e' : '#8a3410';
 
 // People supported = capacity × (1 − share reserved) ÷ footprint per person
 function estimate({ reserve, footprint }) {
@@ -39,7 +39,7 @@ tip.className = 'ec-tip';
 tip.hidden = true;
 
 const paths = new Map(window.SHAPES.map((s) => {
-  const p = svgEl('path', { d: s.path, stroke: '#fff', 'stroke-width': 0.8 }, svg);
+  const p = svgEl('path', { d: s.path }, svg);
   const show = (e) => {
     const r = current.rows.find((x) => x.name === s.region), b = box.getBoundingClientRect();
     tip.replaceChildren(...[r.name, people(r.now) + ' people now', 'Could support ' + people(r.supports), times(r.load) + ' capacity']
@@ -55,8 +55,8 @@ const paths = new Map(window.SHAPES.map((s) => {
 }));
 for (const s of window.SHAPES) {
   const g = svgEl('g', { transform: `translate(${s.x},${s.y})`, 'pointer-events': 'none' }, svg);
-  svgEl('circle', { r: 10, fill: '#fff', stroke: '#333', 'stroke-width': 0.6 }, g);
-  svgEl('text', { 'text-anchor': 'middle', dy: '0.35em', 'font-size': 11, 'font-weight': 600, fill: '#1a1a1a' }, g).textContent = s.epa_code;
+  svgEl('circle', { r: 10 }, g);
+  svgEl('text', { 'text-anchor': 'middle', dy: '0.35em' }, g).textContent = s.epa_code;
 }
 
 function render() {

@@ -5,92 +5,68 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>California ecoregion capacity</title>
 <meta name="description" content="Interactive estimate of how many people each California ecoregion could support.">
-<style>
-:root{color-scheme:light dark;--bg:#f7f7f5;--panel:#fff;--ink:#1a1a1a;--muted:#5e5e5e;--line:#dcdcd8}
-@media(prefers-color-scheme:dark){:root{--bg:#161616;--panel:#212121;--ink:#efefef;--muted:#ababab;--line:#3a3a3a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink)}
-.ec{max-width:1160px;margin:auto;padding:28px 16px 48px}
-.ec{color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;gap:24px}
-.ec-h{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
-.ec-lede{margin:0;font-size:16px;line-height:1.5;max-width:68ch}
-.ec-lede b{font-weight:500}
-.ec-top,.ec-main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.ec-main{align-items:start}
-.ec-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
-.ec-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.ec-row label,.ec-t{font-size:16px;font-weight:500;margin:0}
-.ec-v{font-family:Georgia,"Times New Roman",serif;font-size:28px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ec-s{width:100%;height:44px;margin:4px 0 0;accent-color:#2f73ad;cursor:pointer}
-.ec-m{color:var(--muted);font-size:13px;line-height:1.45;margin:4px 0 0}
-.ec-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ec-p button{font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
-.ec-p button:hover,.ec-p button[aria-pressed=true]{border-color:#2f73ad;box-shadow:inset 0 0 0 1px #2f73ad}
-.ec-p button:focus-visible,.ec-s:focus-visible{outline:2px solid #2f73ad;outline-offset:2px}
-.ec-k{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.ec-n{display:block;font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums}
-.ec-map{position:relative;min-height:320px;margin-top:8px}
-.ec-map svg{display:block;width:100%;max-width:460px;margin:auto}
-.ec-tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;width:190px}
-.ec-l{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
-.ec-l i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.ec-tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.ec-tb th{font-weight:500;font-size:13px;color:var(--muted);text-align:right;padding:6px 0 6px 10px;vertical-align:bottom}
-.ec-tb td{text-align:right;padding:8px 0 8px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ec-tb th:first-child,.ec-tb td:first-child{text-align:left;padding-left:0;white-space:normal}
-.ec-n2{font-size:14px;line-height:1.55;max-width:75ch}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ec">
-<header>
-<h1 class="ec-h" id="title">How many people could each California ecoregion support?</h1>
-<p class="ec-lede" id="finding">With these settings, California's own land and waters could support about <b data-out="t-supports">—</b> people. About <b data-out="t-now">—</b> live there now.</p>
+<div class="top"><div class="bar"><a class="mark" href="#title">California ecoregion capacity</a><nav aria-label="Page sections"><a href="#map">Map</a><a href="#table">Regions</a><a href="#notes">Method</a><a href="#cite">Cite</a></nav></div></div>
+<header class="hero w">
+<h1 id="title"><span>How many people could each</span><span class="it">California ecoregion support?</span></h1>
+<p>An estimate for 13 ecoregions, each living on its own land and waters. Two settings drive it: how much is left for nature, and how much each person uses.</p>
 </header>
-<section class="ec-top" id="controls">
-<div class="ec-card">
-<div class="ec-row"><label for="reserve">Reserved for nature</label><span class="ec-v" data-out="v-reserve">—</span></div>
-<input class="ec-s" type="range" id="reserve" min="0" max="80" step="5" value="30">
-<p class="ec-m">Share of each region's yearly biological output left for other species.</p>
-<div class="ec-p"><button type="button" data-set="reserve" data-val="0">None</button><button type="button" data-set="reserve" data-val="30">30%, a common policy target</button><button type="button" data-set="reserve" data-val="50">Half</button></div>
+<main>
+<div class="line"></div>
+<div class="intro w" id="finding">
+<p class="eyebrow">Statewide result</p>
+<h2 class="big">California's own land and waters could support about <mark><span data-out="t-supports">—</span> people</mark></h2>
+<p>That is with the settings below. About <span data-out="t-now">—</span> people live there now.</p>
 </div>
-<div class="ec-card">
-<div class="ec-row"><label for="footprint">Living standard</label><span class="ec-v" data-out="v-footprint">—</span></div>
-<input class="ec-s" type="range" id="footprint" min="1" max="9" step="0.1" value="2.8">
-<p class="ec-m">Ecological footprint per person, in global hectares (gha): the productive land and sea it takes to supply one person and absorb their carbon.</p>
-<div class="ec-p"><button type="button" data-set="footprint" data-val="1.6">1.6 Fair global share</button><button type="button" data-set="footprint" data-val="2.8">2.8 World average</button><button type="button" data-set="footprint" data-val="5.3">5.3 Germany</button><button type="button" data-set="footprint" data-val="8.6">8.6 California, 2015</button></div>
+<div class="frame">
+<section class="set line" id="controls">
+<div>
+<p class="eyebrow"><b>01</b>Nature</p>
+<div class="top-row"><label for="reserve">Reserved for nature</label><span class="val" data-out="v-reserve">—</span></div>
+<input type="range" id="reserve" min="0" max="80" step="5" value="30">
+<p class="sub">Share of each region's yearly biological output left for other species.</p>
+<div class="opts"><button type="button" data-set="reserve" data-val="0">None</button><button type="button" data-set="reserve" data-val="30">30%, a common policy target</button><button type="button" data-set="reserve" data-val="50">Half</button></div>
 </div>
-</section>
-<section class="ec-card ec-k" id="totals">
-<div><span class="ec-n" data-out="t-ratio">—</span><p class="ec-m">Today's population compared with what the state could support</p></div>
-<div><span class="ec-n" data-out="t-over">—</span><p class="ec-m">Of 13 ecoregions with more people than they could support</p></div>
-<div><span class="ec-n" data-out="t-fit">—</span><p class="ec-m">Footprint per person (gha) at which today's population would fit</p></div>
-</section>
-<section class="ec-main">
-<div class="ec-card" id="map">
-<h2 class="ec-t">Where people exceed local capacity</h2>
-<p class="ec-m">Residents today divided by the number the region could support.</p>
-<div class="ec-map" data-out="map"></div>
-<div class="ec-l"><span><i style="background:#2f73ad"></i>Under 0.5×</span><span><i style="background:#9cc4e0"></i>0.5–1×</span><span><i style="background:#f3c9a8"></i>1–2×</span><span><i style="background:#dd7a50"></i>2–5×</span><span><i style="background:#a3301f"></i>Over 5×</span></div>
-</div>
-<div class="ec-card" id="table">
-<h2 class="ec-t">Region by region</h2>
-<table class="ec-tb">
-<thead><tr><th>Ecoregion (map code)</th><th>People now</th><th>Could support</th><th>Now ÷ could</th></tr></thead>
-<tbody data-out="rows"></tbody>
-</table>
+<div>
+<p class="eyebrow"><b>02</b>People</p>
+<div class="top-row"><label for="footprint">Living standard</label><span class="val" data-out="v-footprint">—</span></div>
+<input type="range" id="footprint" min="1" max="9" step="0.1" value="2.6">
+<p class="sub">Ecological footprint per person, in global hectares (gha): the productive land and sea it takes to supply one person and absorb their carbon. The options below are for 2022.</p>
+<div class="opts"><button type="button" data-set="footprint" data-val="1.5">1.5 Fair global share</button><button type="button" data-set="footprint" data-val="2.6">2.6 World average</button><button type="button" data-set="footprint" data-val="4.4">4.4 Germany</button><button type="button" data-set="footprint" data-val="5.8">5.8 California</button><button type="button" data-set="footprint" data-val="7.5">7.5 United States</button></div>
 </div>
 </section>
-<section class="ec-n2" id="notes">
-<p><b>Read these as rough estimates.</b> Any one region could be off by half or more. Each region is treated as self-sufficient, with no trade. Water limits and groundwater depletion are not included, so the dry regions and the Central Valley look better than they should.</p>
-<details><summary>How the numbers are worked out</summary>
-<p>People supported = biological capacity × (1 − share reserved) ÷ footprint per person.</p>
-<p>The state's capacity by land type comes from the Global Footprint Network (2008 data). Cropland, forest and grazing capacity is split among regions by mapped land-cover area, which ignores differences in productivity. Fishing capacity is split among the three coastal regions by assumption. Built-up land follows current population.</p>
-<p>Current population assigns each city to the ecoregion at its center, scaled to 39.2 million. Boundaries are the US EPA's Level III ecoregions.</p>
-<p>Sources: Global Footprint Network (biocapacity); US EPA Level III ecoregions; GLCNMO Version 3 © Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations (land cover); GeoNames, CC BY 4.0 (city populations).</p>
-</details>
+<section class="kpis line" id="totals">
+<div class="kpi"><div class="l">Population ÷ capacity</div><div class="v" data-out="t-ratio">—</div><div class="n">Today's population compared with what the state could support</div></div>
+<div class="kpi"><div class="l">Regions over capacity</div><div class="v" data-out="t-over">—</div><div class="n">Of 13 ecoregions with more people than they could support</div></div>
+<div class="kpi"><div class="l">Footprint that would fit</div><div class="v" data-out="t-fit">—</div><div class="n">Footprint per person (gha) at which today's population would fit</div></div>
+</section>
+<section class="sec line" id="map">
+<div class="hd"><p class="eyebrow"><b>03</b>Map</p><h2>Where people exceed local capacity</h2><p class="sub">Residents today divided by the number the region could support. Numbers on the map match the codes in the table.</p><div class="key"><span><i style="background:#3d5ea3"></i>Under 0.5×</span><span><i style="background:#93abdf"></i>0.5–1×</span><span><i style="background:#efc384"></i>1–2×</span><span><i style="background:#c96f2e"></i>2–5×</span><span><i style="background:#8a3410"></i>Over 5×</span></div></div>
+<div class="bd"><div class="ec-map" data-out="map"></div></div>
+</section>
+<section class="sec line" id="table">
+<div class="hd"><p class="eyebrow"><b>04</b>Regions</p><h2>Region by region</h2><p class="sub">Sorted by the number of people each could support.</p></div>
+<div class="bd"><table><thead><tr><th scope="col">Ecoregion (map code)</th><th scope="col">People now</th><th scope="col">Could support</th><th scope="col">Now ÷ could</th></tr></thead><tbody data-out="rows"></tbody></table></div>
 </section>
 </div>
+<div class="end line"></div>
+</main>
+<footer>
+<dl class="frame">
+<div class="f line" id="notes"><dt>Rough estimates</dt><dd><p>Any one region could be off by half or more. Each region is treated as self-sufficient, with no trade. Water limits and groundwater depletion are not included, so the dry regions and the Central Valley look better than they should.</p></dd></div>
+<div class="f line"><dt>Method</dt><dd><details><summary>How the numbers are worked out</summary><p>People supported = biological capacity × (1 − share reserved) ÷ footprint per person.</p>
+<p>The state's capacity by land type is for 2022. It comes from <a href="https://github.com/Complexity-Group/dashboard-california-ecological-footprint">Complexity Group's update</a> of the Global Footprint Network's 2008 account. Global Footprint Network has not reviewed the update. Forest, grazing and built-up land areas are still from the 2013 study. Tree nuts, missing from the 2008 account, make up about half of cropland capacity, so the change from 2008 is not a trend. Cropland, forest and grazing capacity is split among regions by mapped land-cover area, which ignores differences in productivity. Fishing capacity is split among the three coastal regions by assumption. Built-up land follows current population.</p>
+<p>Current population assigns each city to the ecoregion at its center, scaled to 39.2 million (July 2026). Boundaries are the US EPA's Level III ecoregions.</p>
+<p>The living-standard options are from the National Footprint and Biocapacity Accounts, 2026 Edition, except California, which is from the same Complexity Group update and uses a different method.</p></details><p></p></dd></div>
+<div class="f line" id="cite"><dt>How to cite</dt><dd><p>Complexity Group. (2026). <em>California Sustainable Population Ecoregion Capacity</em> [Interactive dashboard]. <a href="https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/">https://complexity-group.github.io/<wbr>dashboard-california-sustainable-population-per-ecoregion/</a></p></dd></div>
+<div class="f line" id="disclosure"><dt>Research methods disclosure</dt><dd><p>During the preparation of this update, the author, Complexity Group, used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with updating the statewide capacity, population and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.</p></dd></div>
+<div class="f line"><dt>Sources</dt><dd><p>Complexity Group and Global Footprint Network (biocapacity); York University, FoDaFo and Global Footprint Network (national and world footprints); US EPA Level III ecoregions; GLCNMO Version 3 © Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations (land cover); GeoNames, CC BY 4.0 (city populations).</p></dd></div>
+<div class="f line"><dt>License</dt><dd><p><a href="https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion/blob/main/LICENSE">GNU General Public License v3.0</a>. Source data remain under their own terms. <a href="https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion">Source code and data</a>. See also <a href="https://complexity-group.github.io/dashboard-california-ecological-footprint/">California&#39;s Ecological Footprint</a>.</p></dd></div>
+</dl>
+<div class="end line"></div>
+</footer>
 <noscript>This page needs JavaScript.</noscript>
 <script src="data/regions.js"></script>
 <script src="data/shapes.js"></script>
