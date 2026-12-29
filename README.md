@@ -71,7 +71,7 @@ Check each provider's terms before commercial use.
 
 ## How to cite
 
-> Complexity Group. (2026). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/
+> Complexity Group. (2026). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
 ## Research methods disclosure
 

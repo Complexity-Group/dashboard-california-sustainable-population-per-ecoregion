@@ -15,7 +15,7 @@ contact:
     email: garry@complexitygroup.org
     affiliation: Complexity Group
     orcid: 'https://orcid.org/0000-0002-2422-1110'
-url: 'https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/'
+url: 'https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/'
 repository-code: >-
   https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion
 license: GPL-3.0
