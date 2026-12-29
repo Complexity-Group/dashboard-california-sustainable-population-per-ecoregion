@@ -1,8 +1,10 @@
-# California ecoregion capacity
+# How Many People Could Each California Ecoregion Support?
+
+**Live dashboard:** https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
 An interactive estimate of how many people each of California's 13 EPA Level III ecoregions could support on its own land and waters. Two sliders set the assumptions: the share reserved for nature, and the living standard (ecological footprint per person).
 
-It is a static site in plain HTML, CSS and JavaScript, with no build step and no outside libraries. Open `index.html` in a browser to run it locally.
+It is a static site in plain HTML, CSS, and JavaScript, with no build step and no outside libraries. Open `index.html` in a browser to run it locally.
 
 ## Publish on GitHub Pages
 
@@ -17,7 +19,7 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step and no
 |---|---|
 | `index.html` | Page text and layout |
 | `styles.css` | Styles, with the Newsreader and Manrope typefaces built in ([SIL Open Font License 1.1](https://openfontlicense.org)) |
-| `app.js` | The calculation, map and table. `DEFAULTS` sets the opening slider values |
+| `app.js` | The calculation, map, and table. `DEFAULTS` sets the opening slider values |
 | `data/regions.js` | Population and capacity by land type for each region |
 | `data/shapes.js` | Map outlines |
 | `scripts/build_data.py` | Rebuilds both data files (optional) |
@@ -28,7 +30,7 @@ It is a static site in plain HTML, CSS and JavaScript, with no build step and no
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
 - Statewide capacity by land type is for 2022, from [Complexity Group's update](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) of the Global Footprint Network's 2008 account. Global Footprint Network has not reviewed the update.
-- Cropland, forest and grazing capacity is split among regions by mapped land-cover area.
+- Cropland, forest, and grazing capacity is split among regions by mapped land-cover area.
 - Fishing capacity is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
 - Built-up land follows current population.
 - Each city's population goes to the ecoregion at its center point, scaled to 39,190,157 statewide (July 1, 2026).
@@ -36,9 +38,9 @@ People supported = biological capacity x (1 - share reserved) / footprint per pe
 
 ## Limits
 
-These are rough estimates, and any one region could be off by half or more. Differences in productivity within a land type, water limits, groundwater depletion and trade are not included.
+These are rough estimates, and any one region could be off by half or more. Differences in productivity within a land type, water limits, groundwater depletion, and trade are not included.
 
-Forest, grazing and built-up land areas are still from the 2013 study. Tree nuts, missing from the 2008 account, make up about half of cropland capacity, so the change from the earlier 2008 figures is not a trend.
+Forest, grazing, and built-up land areas are still from the 2013 study. Tree nuts, missing from the 2008 account, make up about half of cropland capacity, so the change from the earlier 2008 figures is not a trend.
 
 ## Statewide capacity, before and after the December 2026 update
 
@@ -75,4 +77,4 @@ Check each provider's terms before commercial use.
 
 ## Research methods disclosure
 
-During the preparation of this update, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with updating the statewide capacity, population and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this update, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with updating the statewide capacity, population, and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
