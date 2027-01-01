@@ -29,29 +29,33 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
-- Statewide capacity by land type is for 2022, from [Complexity Group's update](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) of the Global Footprint Network's 2008 account. Global Footprint Network has not reviewed the update.
+- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.12.0. It follows Global Footprint Network's 2013 method and corrects its figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
 - Cropland, forest, and grazing capacity is split among regions by mapped land-cover area.
-- Fishing capacity is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
+- Fishing capacity, part of which comes from lakes and rivers, is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
 - Built-up land follows current population.
 - Each city's population goes to the ecoregion at its center point, scaled to 39,190,157 statewide (July 1, 2026).
-- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 5.8 (Complexity Group's update, which uses a different method). The fair global share, 1.5, is world biocapacity per person.
+- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method). The fair global share, 1.5, is world biocapacity per person.
 
 ## Limits
 
 These are rough estimates, and any one region could be off by half or more. Differences in productivity within a land type, water limits, groundwater depletion, and trade are not included.
 
-Forest, grazing, and built-up land areas are still from the 2013 study. Tree nuts, missing from the 2008 account, make up about half of cropland capacity, so the change from the earlier 2008 figures is not a trend.
+The statewide capacity has an indicative range of 31 to 49 million gha around the estimate of 43.9 million. With the opening settings, that is about 8.5 to 13.1 million people around 11.8 million. Forest is counted as growing by the same amount every year, as in the national accounts. With the growth measured in 2022, capacity would be 31.6 million gha, enough for about 8.5 million people.
 
-## Statewide capacity, before and after the December 2026 update
+## What changed in January 2027
 
-| Land type | 2008 account (gha) | 2022 update (gha) |
-|---|---|---|
-| Cropland | 12,361,631 | 13,715,820 |
-| Forest | 9,933,040 | 9,991,367 |
-| Grazing | 2,836,741 | 2,843,071 |
-| Fishing | 8,246,214 | 6,679,392 |
-| Built-up | 4,259,005 | 4,802,486 |
-| **Total** | **37,636,631** | **38,032,136** |
+The statewide capacity now matches version 2.12.0 of the Ecological Footprint dashboard. With the opening settings, California could support about 11.8 million people. The page gave 10.2 million before.
+
+| Land type | 2022, before (gha) | 2022, now (gha) | Main reason |
+|---|---|---|---|
+| Cropland | 13,715,820 | 13,324,613 | Yearly records of 58 crops. Almonds are counted with the shell weight in USDA records |
+| Forest | 9,991,367 | 21,429,254 | The 2013 study's growth rate was too low, because a conversion from acres to hectares was reversed |
+| Grazing | 2,843,071 | 2,914,412 | Pasture and range from a US land survey |
+| Fishing | 6,679,392 | 1,417,580 | The 2013 study's ocean shelf was about five times too large, and its inland water included ocean near the coast |
+| Built-up | 4,802,486 | 4,803,791 | Almost the same |
+| **Total** | **38,032,136** | **43,889,650** | |
+
+These are corrections to the data for one year and not a change over time. They move capacity from the coast to the forested regions.
 
 ## Rebuild the data
 
@@ -63,7 +67,7 @@ The script reads everything it needs from `source-files/`.
 ## Data credits
 
 - Ecoregion boundaries: US EPA Level III ecoregions, via the `tomroh/ecoregions` package (MIT)
-- Biocapacity: Complexity Group, [*California's Ecological Footprint, 2008 and 2022*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (2026), updating Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
+- Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.12.0, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
 - National and world footprints: York University, FoDaFo and Global Footprint Network, [National Footprint and Biocapacity Accounts, 2026 Edition](https://data.footprintnetwork.org)
 - Land cover: Global Land Cover by National Mapping Organizations: GLCNMO Version 3 (c) Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations
 - City populations: GeoNames, CC BY 4.0, via `geonamescache`
@@ -73,7 +77,7 @@ Check each provider's terms before commercial use.
 
 ## How to cite
 
-> Complexity Group. (2026). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
+> Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
 ## Research methods disclosure
 

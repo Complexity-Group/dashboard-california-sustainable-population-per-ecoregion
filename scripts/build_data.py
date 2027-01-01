@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "source-files"
 
 STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
-# Statewide biocapacity in global hectares, 2022. Complexity Group update of the Global
-# Footprint Network account: https://github.com/Complexity-Group/dashboard-california-ecological-footprint
-BIOCAPACITY = {"cropland": 13_715_820, "forest": 9_991_367, "grazing": 2_843_071,
-               "fishing": 6_679_392, "built": 4_802_486}
+# Statewide biocapacity in global hectares, 2022: the Results sheet of
+# source-files/California_Biocapacity_1961-2026.xlsx, from Complexity Group's Ecological Footprint
+# dashboard: https://github.com/Complexity-Group/dashboard-california-ecological-footprint
+BIOCAPACITY = {"cropland": 13_324_613, "forest": 21_429_254, "grazing": 2_914_412,
+               "fishing": 1_417_580, "built": 4_803_791}
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
 # ASSUMPTION: weight given to partly productive land-cover classes
