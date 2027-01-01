@@ -77,4 +77,4 @@ Check each provider's terms before commercial use.
 
 ## Research methods disclosure
 
-During the preparation of this update, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with updating the statewide capacity, population, and living-standard figures, revising the source notes and citation, and editing the code. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+Complexity Group used Claude (Opus 5.6, Anthropic) to create this dashboard.
