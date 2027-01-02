@@ -51,9 +51,9 @@ input[type=range]{width:100%;height:44px;margin:6px 0 4px;accent-color:var(--new
 .opts button:hover{color:var(--new)}.opts button[aria-pressed=true]{border-color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr)}
 .key{display:grid;gap:7px;font:500 .84rem/1.4 var(--sans);color:var(--ink2)}.key i{display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-2px}
-.ec-map{position:relative;min-height:320px}.ec-map svg{display:block;width:100%;max-width:560px;margin:auto}
+.ec-map{position:relative;min-height:320px}.ec-map>svg{display:block;width:100%;max-width:560px;margin:auto}
 .ec-tip{position:absolute;pointer-events:none;background:var(--ink);color:#f3f0ea;font:500 .8rem/1.5 var(--sans);padding:9px 12px;width:190px}.ec-tip[hidden]{display:none}
-#map path{stroke:var(--page);stroke-width:.9}#map circle{fill:var(--page);stroke:var(--ink);stroke-width:.6}#map text{fill:var(--ink);font:600 .75rem var(--sans)}
+.ec-map path{stroke:var(--page);stroke-width:.9}.ec-map circle{fill:var(--page);stroke:var(--ink);stroke-width:.6}.ec-map text{fill:var(--ink);font:600 .75rem var(--sans)}
 tbody td:first-child{font:400 1.04rem/1.3 var(--serif);text-align:left;padding-left:0}
 details summary{cursor:pointer;color:var(--ink);padding:2px 0;text-underline-offset:4px;text-decoration:underline;text-decoration-thickness:1px}details[open] summary{margin-bottom:12px}summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 #map,#table,#notes,#cite{scroll-margin-top:62px}
@@ -88,7 +88,7 @@ details summary{cursor:pointer;color:var(--ink);padding:2px 0;text-underline-off
 @media(max-height:480px){.site{position:relative}}
 @media print{.site,.site-skip{display:none}}
 /* The page bar scrolls away under the site header, as on complexitykids.org/books.html */
-.top{position:static}
+.top{position:relative}
 .top nav a{height:54px}
 html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 @media(max-width:860px){html{scroll-padding-top:105px}}
@@ -118,3 +118,8 @@ html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 /* Principal Investigator, under the introduction */
 .pi{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:center;margin-top:20px}.pi a{display:contents}.pi img{grid-row:1/3;width:64px;height:64px;border-radius:50%;object-fit:cover}.pi a span{align-self:end;font-size:1.12rem;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.pi a:focus-visible span{outline:3px solid var(--focus);outline-offset:4px}
 .pi .role{grid-column:2;align-self:start;margin:0;font:500 .84rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink2)}
+/* One edge for the header, page bar, content and footer, so their vertical lines meet at every width */
+:root{--edge:max(20px,(100vw - 1216px)/2)}.w,.frame,.bar{max-width:none;margin:0 var(--edge)}
+@media(max-width:760px){.frame,.bar{border-left:1px solid var(--rule);border-right:1px solid var(--rule)}}
+@media(max-width:700px){:root{--edge:12px}.w,.hd,.bd,footer dt,footer dd,.set>div{padding-left:14px;padding-right:14px}.kpi{padding-left:14px;padding-right:14px}.up{right:14px}}
+@media(max-width:360px){mark,h1,h2{white-space:normal;overflow-wrap:break-word}footer dd a{overflow-wrap:anywhere}}
