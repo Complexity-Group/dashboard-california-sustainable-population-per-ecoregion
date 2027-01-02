@@ -9,7 +9,6 @@ import rasterio
 import rasterio.features
 import shapely
 from pyproj import Transformer
-from rasterio.windows import from_bounds
 from shapely.geometry import Point, Polygon, shape
 from shapely.ops import polylabel, transform, unary_union
 
@@ -24,8 +23,8 @@ BIOCAPACITY = {"cropland": 13_896_799, "forest": 21_429_254, "grazing": 2_914_41
                "fishing": 1_798_704, "built": 4_842_910}
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
-# ASSUMPTION: weight given to partly productive land-cover classes
-OPEN_TREE, CROP_MOSAIC, SHRUB_SPARSE = 0.5, 0.5, 0.25
+# ASSUMPTION: weight given to shrubland, which is only partly productive for grazing
+SHRUB = 0.25
 NAMES = {1: "Coast Range", 4: "Cascades", 5: "Sierra Nevada", 7: "Central Valley",
          6: "Central foothills and coastal mountains", 8: "Southern California mountains",
          9: "Eastern Cascades", 13: "Central Basin and Range", 14: "Mojave",
@@ -87,34 +86,38 @@ def load_regions():
 
 
 def population(regions):
-    """Assign each city to the region at (or nearest) its centre, scaled to the state total."""
+    """Assign each census block group to the region at (or nearest) its centre of population.
+
+    The 2020 census counts follow each county's growth to July 2025, then the total is scaled to
+    the state estimate for July 2026."""
+    with open(RAW / "counties_california.csv", encoding="utf-8", newline="") as f:
+        growth = {c["county_fips"]: int(c["estimate_july_2025"]) / int(c["census_2020"])
+                  for c in csv.DictReader(f)}
     to_albers, totals = projector(4326, ALBERS), dict.fromkeys(regions, 0.0)
-    with open(RAW / "cities_california.csv", encoding="utf-8", newline="") as f:
-        for c in csv.DictReader(f):
-            pt = Point(*to_albers(float(c["longitude"]), float(c["latitude"])))
-            totals[min(regions, key=lambda k: regions[k][1].distance(pt))] += int(c["population"])
+    with gzip.open(RAW / "block_groups_california.csv.gz", "rt", encoding="utf-8", newline="") as f:
+        for b in csv.DictReader(f):
+            pt = Point(*to_albers(float(b["longitude"]), float(b["latitude"])))
+            code = min(regions, key=lambda k: regions[k][1].distance(pt))
+            totals[code] += int(b["population_2020"]) * growth[b["block_group"][:5]]
     factor = STATE_POPULATION / sum(totals.values())
     return {k: v * factor for k, v in totals.items()}
 
 
 def land_cover(regions):
-    """Weighted area of cropland, forest and grazing land in each region (GLCNMO v3 classes)."""
-    to_lonlat = projector(ALBERS, 4326)
+    """Weighted area of cropland, forest and grazing land in each region, 2022 (Annual NLCD classes)."""
     with rasterio.open(RAW / "land_cover_california.tif") as src:
-        window = from_bounds(-124.6, 32.4, -114, 42.1, src.transform).round_offsets().round_lengths()
-        cover, tf = src.read(1, window=window), src.window_transform(window)
+        cover, tf = src.read(1), src.transform
+    to_grid = projector(ALBERS, 5070)
     zones = rasterio.features.rasterize(
-        [(transform(to_lonlat, g.simplify(50)), code) for code, (_, g) in regions.items()],
+        [(transform(to_grid, g.simplify(50)), code) for code, (_, g) in regions.items()],
         out_shape=cover.shape, transform=tf, fill=0, dtype="uint8")
-    lat = tf.f + tf.e * (np.arange(cover.shape[0]) + 0.5)
-    row_ha = (np.pi / 180 / 240 * 6371.0072) ** 2 * np.cos(np.radians(lat)) * 100
-    cell_ha = np.repeat(row_ha[:, None], cover.shape[1], 1)
+    cell_ha = abs(tf.a * tf.e) / 1e4  # the grid is equal-area
     out = {}
     for code in regions:
-        a = np.bincount(cover[zones == code], weights=cell_ha[zones == code], minlength=21)
-        out[code] = {"cropland": a[11] + a[12] + CROP_MOSAIC * a[13],
-                     "forest": a[1:6].sum() + a[14] + OPEN_TREE * a[6],
-                     "grazing": a[8] + a[9] + SHRUB_SPARSE * (a[7] + a[10])}
+        a = np.bincount(cover[zones == code], minlength=256) * cell_ha
+        out[code] = {"cropland": a[82],                        # cultivated crops
+                     "forest": a[41] + a[42] + a[43] + a[90],  # forest and woody wetlands
+                     "grazing": a[71] + a[81] + SHRUB * a[52]}  # grassland, pasture and hay, shrub
     return out
 
 
