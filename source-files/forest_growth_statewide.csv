@@ -1,0 +1,10 @@
+year,net_growth_million_cubic_feet,used,source
+1952,518,yes,"Forest Service, Forest Resources of the United States, 2017 (WO-GTR-97), table 34: 519.0 for California and Hawaii, less about 1 for Hawaii"
+1962,650.6,yes,"Forest Service, 1963 report on California timber. A 1970 report gives 642 for 1965"
+1975,801.6,yes,"Forest Service, PNW-RB-89 (Bolsinger 1980), table 10"
+1976,791.3,yes,"Forest Service, Forest Statistics of the U.S., 1977, table 45. WO-GTR-97 repeats it: 792.3 with Hawaii"
+1986,1045,yes,"Forest Service, Forest Resources of the United States, 2007, table 34: 1,046.2 with Hawaii, less about 1"
+1991,1085.7,yes,"Forest Service, Forest Resources of the United States, 1992, table 35. Leaves out hardwoods in National Forests, about 8"
+1994,1300,no,"State inventory of 1991 to 1994, from University of California ANR publication 8070. WO-GTR-97 gives 1,297.7 for 1996 with Hawaii. Left out: more than the wood balance allows"
+2006,1546.9,no,"Forest Service, WO-GTR-97, table 34: 1,547.9 with Hawaii, less about 1. Left out: plots measured twice between 2001 and 2015 show 1,087"
+2015,1087,yes,"Forest Service, PNW-GTR-983, table 7: plots measured in 2001 to 2005 and again in 2011 to 2015"

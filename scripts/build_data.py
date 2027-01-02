@@ -27,7 +27,7 @@ NOW = 2022  # year of the capacity used for "Today", the latest calculated from 
 TYPES = ("cropland", "forest", "grazing", "fishing")
 # Possible error, as a share. Cropland, grazing and fishing as in the workbook
 ERROR = {"cropland": 0.10, "cropland before 1976": 0.15, "grazing": 0.30, "fishing": 0.30}
-# JUDGMENT: forest surveys before the national inventory differ in method. Those of 1991 and 1994 are 20% apart
+# JUDGMENT: forest surveys before 2016. Wood balances for 1953 to 2017 lie 38% below to 12% above them
 ERROR_OLD_SURVEYS = 0.25
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
@@ -179,30 +179,44 @@ def forest_shares():
     return out
 
 
+def early_forest_growth():
+    """Statewide net growth before the national inventory, {year: million cubic feet}. Surveys that
+    more consistent evidence contradicts are marked "no" and left out. See check_forest_growth.py."""
+    with open(RAW / "forest_growth_statewide.csv", encoding="utf-8", newline="") as f:
+        return {int(r["year"]): float(r["net_growth_million_cubic_feet"])
+                for r in csv.DictReader(f) if r["used"] == "yes"}
+
+
 def statewide_by_year():
     """Capacity by land type, its range, population and footprint per person for 1961 to 2026."""
     measured, _, _, sampling = forest_growth()
+    early = {**early_forest_growth(), 2016: measured[2016]}
     with open(RAW / "footprint_by_year.csv", encoding="utf-8", newline="") as f:
         footprint = {int(r["year"]): float(r["footprint_gha_per_person"]) for r in csv.DictReader(f)}
     book = openpyxl.load_workbook(RAW / "California_Biocapacity_1961-2026.xlsx", data_only=True)
+    rows = [r for r in book["Results"].iter_rows(values_only=True) if isinstance(r[0], int)]
+    # Forest capacity per million cubic feet of growth, the same in every year
+    per_growth = next(r[17] for r in rows if r[0] == 2016) * 1e6 / measured[2016]
     out = {}
-    for r in book["Results"].iter_rows(values_only=True):
-        if isinstance(r[0], int):
-            year = r[0]
-            s = {"cropland": r[2] * 1e6, "grazing": r[3] * 1e6, "fishing": r[4] * 1e6,
-                 "forest": r[17] * 1e6}
-            capacity = sum(s.values())
-            if year >= min(measured):
-                growth = float(np.interp(year, list(measured), list(measured.values())))
-                forest_error = s["forest"] * float(np.interp(year, list(sampling), list(sampling.values()))) / growth
-            else:
-                forest_error = s["forest"] * ERROR_OLD_SURVEYS
-            crops = ERROR["cropland before 1976" if year < 1976 else "cropland"]
-            error = (sum((s[t] * ERROR[t]) ** 2 for t in ("grazing", "fishing"))
-                     + (s["cropland"] * crops) ** 2 + forest_error ** 2) ** 0.5
-            # Column 13 is built-up land per person, the same in the Footprint and in capacity
-            out[year] = {**s, "capacity": capacity, "people": r[8], "low": capacity - error,
-                         "high": capacity + error, "footprint": footprint[year] - r[13]}
+    for r in rows:
+        year = r[0]
+        # From 2016, the workbook's column for measured growth. Before, this page's own choice of surveys
+        forest = r[17] * 1e6 if year >= 2016 else \
+            float(np.interp(year, list(early), list(early.values()))) * per_growth
+        s = {"cropland": r[2] * 1e6, "grazing": r[3] * 1e6, "fishing": r[4] * 1e6,
+             "forest": forest}
+        capacity = sum(s.values())
+        if year >= min(measured):
+            growth = float(np.interp(year, list(measured), list(measured.values())))
+            forest_error = s["forest"] * float(np.interp(year, list(sampling), list(sampling.values()))) / growth
+        else:
+            forest_error = s["forest"] * ERROR_OLD_SURVEYS
+        crops = ERROR["cropland before 1976" if year < 1976 else "cropland"]
+        error = (sum((s[t] * ERROR[t]) ** 2 for t in ("grazing", "fishing"))
+                 + (s["cropland"] * crops) ** 2 + forest_error ** 2) ** 0.5
+        # Column 13 is built-up land per person, the same in the Footprint and in capacity
+        out[year] = {**s, "capacity": capacity, "people": r[8], "low": capacity - error,
+                     "high": capacity + error, "footprint": footprint[year] - r[13]}
     return out
 
 
