@@ -131,7 +131,7 @@ html{scroll-padding-top:117px}
 caption{text-align:left;font:700 .75rem/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;padding:26px 0 6px}
 .avg tr.on td{font-weight:700}
 /* Decades over capacity */
-.full{position:relative;padding:34px 30px 58px}.cross td:nth-child(n+3){border-left:2px solid var(--page);border-bottom:2px solid var(--page);text-align:center}
+.full{position:relative;padding:34px 30px 58px}.full .key{display:flex;flex-wrap:wrap;gap:7px 26px;margin-bottom:22px}.cross td:nth-child(n+3){border-left:2px solid var(--page);border-bottom:2px solid var(--page);text-align:center}
 .cross th:nth-child(n+3){text-align:center;text-transform:none;letter-spacing:.02em}.cross th:nth-child(2),.cross td:nth-child(2){text-align:left;white-space:nowrap}.cross td:nth-child(2){font:400 1rem/1.3 var(--serif);color:var(--ink2);padding-right:16px}
 @media(max-width:1000px){.cross td:first-child,.cross th:first-child{position:sticky;left:0;background:var(--page);min-width:150px}}
 @media(max-width:860px){.when{top:105px}html{scroll-padding-top:153px}}
