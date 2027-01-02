@@ -1,4 +1,4 @@
-# How Many People Could Each California Ecoregion Support?
+# California Ecoregion Capacity
 
 **Live dashboard:** https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
