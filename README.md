@@ -1,6 +1,6 @@
 # California Ecoregion Capacity
 
-**Live dashboard:** https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
+**Live dashboard:** https://www.complexitygroup.org/dashboard-california-ecoregion-capacity/
 
 An interactive estimate of how many people each of California's 13 EPA Level III ecoregions could support on its own land and waters, today and in each decade since the 1960s. Two sliders set the assumptions: the share reserved for nature, and the living standard (ecological footprint per person).
 
@@ -145,7 +145,7 @@ Check each provider's terms before commercial use.
 
 ## How to cite
 
-> Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
+> Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-ecoregion-capacity/
 
 ## Acknowledgements
 
