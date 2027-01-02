@@ -29,12 +29,12 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
-- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.15.0. It follows Global Footprint Network's 2013 method and corrects its figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
+- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.1. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
 - Cropland, forest, and grazing capacity is split among regions by mapped land-cover area.
 - Fishing capacity, part of which comes from lakes and rivers, is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
 - Built-up land follows current population.
 - Each city's population goes to the ecoregion at its center point, scaled to 39,190,157 statewide (July 1, 2026).
-- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method). The fair global share, 1.5, is world biocapacity per person.
+- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method and has an indicative range of 5.4 to 6.6). The fair global share, 1.5, is world biocapacity per person.
 
 ## Limits
 
@@ -44,7 +44,7 @@ The statewide capacity has an indicative range of 32 to 50 million gha around th
 
 ## What changed in January 2027
 
-The statewide capacity now matches version 2.15.0 of the Ecological Footprint dashboard. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
+The statewide capacity now matches version 2.16.1 of the Ecological Footprint dashboard, which has the same 2022 results as version 2.15.0. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
 
 | Land type | 2022, before (gha) | 2022, now (gha) | Main reason |
 |---|---|---|---|
@@ -67,7 +67,7 @@ The script reads everything it needs from `source-files/`.
 ## Data credits
 
 - Ecoregion boundaries: US EPA Level III ecoregions, via the `tomroh/ecoregions` package (MIT)
-- Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.15.0, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
+- Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.16.1, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
 - National and world footprints: York University, FoDaFo and Global Footprint Network, [National Footprint and Biocapacity Accounts, 2026 Edition](https://data.footprintnetwork.org)
 - Land cover: Global Land Cover by National Mapping Organizations: GLCNMO Version 3 (c) Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations
 - City populations: GeoNames, CC BY 4.0, via `geonamescache`
