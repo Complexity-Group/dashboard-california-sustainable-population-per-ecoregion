@@ -29,12 +29,12 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
-- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.15.0. It follows Global Footprint Network's 2013 method and corrects its figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
-- Cropland, forest, and grazing capacity is split among regions by mapped land-cover area.
+- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.1. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
+- Cropland, forest, and grazing capacity is split among regions by the area of each type in the Annual National Land Cover Database for 2022: cultivated crops for cropland; forest and woody wetlands for forest; grassland, pasture and hay for grazing, with shrubland at a quarter of its area. **The weight for shrubland is an assumption.**
 - Fishing capacity, part of which comes from lakes and rivers, is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
 - Built-up land follows current population.
-- Each city's population goes to the ecoregion at its center point, scaled to 39,190,157 statewide (July 1, 2026).
-- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method). The fair global share, 1.5, is world biocapacity per person.
+- Population comes from the 2020 census. Each of 25,557 block groups goes to the ecoregion at its center of population. The counts follow each county's growth to July 2025, the latest county estimates from the Census Bureau, and are scaled to its estimate of 39,190,157 statewide (July 1, 2026).
+- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method and has an indicative range of 5.4 to 6.6). The fair global share, 1.5, is world biocapacity per person.
 
 ## Limits
 
@@ -44,7 +44,7 @@ The statewide capacity has an indicative range of 32 to 50 million gha around th
 
 ## What changed in January 2027
 
-The statewide capacity now matches version 2.15.0 of the Ecological Footprint dashboard. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
+The statewide capacity now matches version 2.16.1 of the Ecological Footprint dashboard, which has the same 2022 results as version 2.15.0. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
 
 | Land type | 2022, before (gha) | 2022, now (gha) | Main reason |
 |---|---|---|---|
@@ -57,6 +57,31 @@ The statewide capacity now matches version 2.15.0 of the Ecological Footprint da
 
 These are corrections to the data for one year and not a change over time. They move capacity from the coast to the forested regions.
 
+Two inputs that divide the state among its ecoregions are also newer. The statewide results do not depend on them.
+
+- **Population** uses 2020 census block groups and county estimates instead of a list of cities. The list left out many people who live outside cities and counted some neighborhoods twice
+- **Land cover** uses the US Geological Survey's map for 2022, the same year as the capacity, instead of a world map based on 2013 images. The new map shows 3.9 million hectares of cropland, 80% of it in the Central Valley. The old one showed 4.4 million, 61% of it there
+
+Residents divided by capacity, with the opening settings:
+
+| Ecoregion | Before | Now |
+|---|---|---|
+| Southern California coast | 19 | 22 |
+| Mojave | 4.0 | 5.5 |
+| Central foothills and coastal mountains | 3.5 | 5.4 |
+| Sonoran | 2.0 | 2.1 |
+| Central Valley | 2.1 | 2.0 |
+| Southern California mountains | 0.4 | 0.6 |
+| Coast Range | 0.3 | 0.3 |
+| Central Basin and Range | 0.2 | 0.3 |
+| Sierra Nevada | 0.1 | 0.2 |
+| Eastern Cascades | 0.03 | 0.08 |
+| Cascades | 0.1 | 0.06 |
+| Klamath Mountains | 0.02 | 0.05 |
+| Northern Basin and Range | 0.01 | 0.04 |
+
+Five regions are over capacity, as before. On the map, the Mojave and the central foothills and coastal mountains move to the darkest color, over 5 times capacity.
+
 ## Rebuild the data
 
     pip install numpy shapely pyproj rasterio
@@ -67,10 +92,10 @@ The script reads everything it needs from `source-files/`.
 ## Data credits
 
 - Ecoregion boundaries: US EPA Level III ecoregions, via the `tomroh/ecoregions` package (MIT)
-- Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.15.0, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
+- Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.16.1, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
 - National and world footprints: York University, FoDaFo and Global Footprint Network, [National Footprint and Biocapacity Accounts, 2026 Edition](https://data.footprintnetwork.org)
-- Land cover: Global Land Cover by National Mapping Organizations: GLCNMO Version 3 (c) Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations
-- City populations: GeoNames, CC BY 4.0, via `geonamescache`
+- Land cover: US Geological Survey, [Annual National Land Cover Database](https://www.mrlc.gov/data), Collection 1.2, 2022
+- Population: US Census Bureau, 2020 census [centers of population](https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/) and population estimates for [counties](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/) (2025) and [states](https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/) (2026)
 - State outlines: `us-atlas` (US Census Bureau)
 
 Check each provider's terms before commercial use.
