@@ -1,0 +1,402 @@
+county,division,population_1960,population_1970,split_like
+Alameda,All divisions,908209,1073184,county
+Alpine,Markleeville,397,484,Markleeville
+Amador,Ione,2634,2892,Ione
+Amador,Jackson,3392,3621,Jackson
+Amador,Pine Grove-Silver Lake,944,1602,Pine Grove-Silver Lake
+Amador,Sutter Creek-Plymouth,3020,3706,Sutter Creek-Plymouth
+Butte,Biggs,2589,2712,Biggs
+Butte,Chico,14757,19580,Chico
+Butte,Chico Rural,19556,24102,Chico
+Butte,Durham,2285,3096,Durham
+Butte,Feather Falls,1626,939,Feather Falls
+Butte,Gridley,7062,7808,Gridley
+Butte,Oroville,18219,21060,Oroville
+Butte,Palermo,4817,5760,Palermo
+Butte,Paradise,11119,16912,Paradise
+Calaveras,Angels,3820,4520,Angels
+Calaveras,San Andreas,4391,5064,San Andreas
+Calaveras,West Point-Wilseyville,2078,4001,West Point-Wilseyville
+Colusa,Central Colusa,5354,5502,Central Colusa
+Colusa,East Colusa,6220,6381,East Colusa
+Colusa,West Colusa,501,547,West Colusa
+Contra Costa,Alamo-Danville,12692,25899,region 6
+Contra Costa,Ambrose,8569,10870,Antioch-Pittsburg
+Contra Costa,Antioch,19175,29658,Antioch-Pittsburg
+Contra Costa,Brentwood-Byron,6620,7091,East Contra Costa
+Contra Costa,Briones,919,1021,Briones
+Contra Costa,Clayton-Tassajara,2263,3774,region 6
+Contra Costa,Concord,49309,92565,region 6
+Contra Costa,Crockett,3907,3698,region 6
+Contra Costa,El Cerrito,25437,25190,region 6
+Contra Costa,Kensington,6161,5823,region 6
+Contra Costa,Lafayette,17800,25717,region 6
+Contra Costa,Martinez,20967,27013,region 6
+Contra Costa,Oakley-Bethel,4998,6798,East Contra Costa
+Contra Costa,Orinda-Moraga,16686,26843,region 6
+Contra Costa,Pinole-Hercules,6477,16222,region 6
+Contra Costa,Pittsburg,21190,22007,Antioch-Pittsburg
+Contra Costa,Pleasant Hill,22287,27861,region 6
+Contra Costa,Port Chicago,2432,1077,region 6
+Contra Costa,Richmond,100872,112389,region 6
+Contra Costa,Rodeo,6697,5356,region 6
+Contra Costa,San Pablo,19693,21487,region 6
+Contra Costa,Walnut Creek,33879,60030,region 6
+Del Norte,Crescent City,12842,11180,Crescent City
+Del Norte,Klamath,2641,1242,Klamath
+Del Norte,Smith River-Gasquet,2288,2158,Smith River-Gasquet
+El Dorado,Lake Valley,7897,14919,South Lake Tahoe
+El Dorado,North El Dorado,,8326,North El Dorado
+El Dorado,Placerville,8142,8608,Placerville
+El Dorado,South El Dorado,,11980,South El Dorado
+El Dorado,American River,4259,,North El Dorado
+El Dorado,Georgetown Divide,2458,,North El Dorado
+El Dorado,Rescue-Fairplay,6634,,South El Dorado
+Fresno,Bullard,8152,15548,region 7
+Fresno,Calwa-Malaga,8914,8547,region 7
+Fresno,Caruthers-Raisin City,7172,6831,Caruthers-Raisin City
+Fresno,Clovis,13835,24525,region 7
+Fresno,Coalinga,8151,7357,Coalinga
+Fresno,Figarden,8054,7708,region 7
+Fresno,Firebaugh,7281,6400,Firebaugh
+Fresno,Fowler,6247,6689,Fowler
+Fresno,Fresno,134272,171305,Fresno
+Fresno,Huron,4875,3524,Huron
+Fresno,Kearney-Herndon,12159,12315,region 7
+Fresno,Kerman,10001,10339,Kerman
+Fresno,Kingsburg,4636,5292,Kingsburg
+Fresno,Laton,2436,2338,Laton
+Fresno,McLane,20661,18568,region 7
+Fresno,Mendota,5702,5632,Mendota
+Fresno,Orange Cove,3905,4320,Orange Cove
+Fresno,Parlier-Del Rey,8466,9074,Parlier-Del Rey
+Fresno,Pinedale,3202,3084,region 7
+Fresno,Reedley,11593,12652,Reedley
+Fresno,Riverdale,3245,3565,Riverdale
+Fresno,Sanger,15323,18029,Sanger
+Fresno,San Joaquin-Tranquillity,4940,4530,San Joaquin-Tranquillity
+Fresno,Selma,14859,15022,Selma
+Fresno,Sierra,4557,4965,Sierra
+Fresno,South Fresno,8591,5977,region 7
+Fresno,Sunnyside,14000,15863,region 7
+Fresno,West Fresno,6382,3054,region 7
+Fresno,College,4334,,region 7
+Glenn,Orland,8572,9185,Orland
+Glenn,Willows,8673,8336,Willows
+Humboldt,Arcata,14782,16041,Arcata
+Humboldt,Eureka,28137,24337,Eureka
+Humboldt,Eureka Southeast,14949,17160,Eureka
+Humboldt,Ferndale,3142,3156,Ferndale
+Humboldt,Fortuna,11627,11698,Fortuna
+Humboldt,Garberville,7550,5026,Garberville
+Humboldt,North Coastal,14495,13912,North Coastal
+Humboldt,Scotia,6095,4505,Fortuna
+Humboldt,Trinity-Klamath,4115,3857,Trinity-Klamath
+Imperial,All divisions,72105,74492,county
+Inyo,Bishop,6553,9817,Bishop
+Inyo,Death Valley,910,1092,Death Valley
+Inyo,Independence,1754,1990,Independence
+Inyo,Lone Pine,2467,2672,Lone Pine
+Kern,Arvin-Lamont,18603,17980,Arvin-Lamont
+Kern,Bakersfield,56896,69515,Bakersfield
+Kern,Bakersfield East,42828,44679,region 7
+Kern,Bakersfield Northwest,5029,7603,region 7
+Kern,Bakersfield South,30249,35310,region 7
+Kern,Buttonwillow,2815,2335,Buttonwillow
+Kern,Delano,11913,14559,region 7
+Kern,East Kern,36677,44988,East Kern
+Kern,Greenfield-Panama,5750,4774,Greenfield-Panama
+Kern,Lake Isabella,4612,8240,Lake Isabella
+Kern,McFarland-Delano Rural,6919,6583,region 7
+Kern,Oildale,19969,21209,region 7
+Kern,Rosedale,3146,4844,Rosedale
+Kern,Shafter,12165,10975,Shafter
+Kern,Tehachapi,5575,6125,Tehachapi
+Kern,Wasco,10145,10605,Wasco
+Kern,Westside,18693,18838,Westside
+Kings,Armona,7150,2606,region 7
+Kings,Avenal,4089,3320,Avenal
+Kings,Corcoran,10368,9550,Corcoran
+Kings,Hanford,10133,22188,Hanford
+Kings,Hanford Northeast,4325,3412,Hanford Northeast
+Kings,Hanford Southeast,4587,2329,region 7
+Kings,Lemoore,7048,18392,Lemoore
+Kings,Stratford,2254,2813,Stratford
+Lake,All divisions,13786,19548,county
+Lassen,Big Valley,1028,1078,Big Valley
+Lassen,Honey Lake,2632,2853,Honey Lake
+Lassen,Madeline Plains,352,224,Madeline Plains
+Lassen,Susanville,8060,8871,Susanville
+Lassen,Westwood,1525,1934,Westwood
+Los Angeles,Burbank,90155,88871,Burbank
+Los Angeles,Calabasas,11896,30644,Calabasas
+Los Angeles,Compton,219013,265852,Compton
+Los Angeles,Downey-Norwalk,272729,297428,Downey-Norwalk
+Los Angeles,East San Gabriel Valley,403182,590755,East San Gabriel Valley
+Los Angeles,Glendale,136524,152346,Glendale
+Los Angeles,Inglewood,257351,295410,Inglewood
+Los Angeles,Long Beach-Lakewood,423023,461112,Long Beach-Lakewood
+Los Angeles,Los Angeles,2612704,2958167,Los Angeles
+Los Angeles,Newhall,15550,47752,Newhall
+Los Angeles,North Antelope Valley,41059,48035,North Antelope Valley
+Los Angeles,Palos Verdes,46500,86441,Palos Verdes
+Los Angeles,Pasadena,219032,222859,Pasadena
+Los Angeles,Santa Monica,83249,88289,Santa Monica
+Los Angeles,South Antelope Valley,27111,34736,South Antelope Valley
+Los Angeles,South Bay Cities,113928,128715,South Bay Cities
+Los Angeles,Southeast,323103,343703,Southeast
+Los Angeles,Southwest San Gabriel Valley,205950,246735,Southwest San Gabriel Valley
+Los Angeles,Torrance,100991,134584,Torrance
+Los Angeles,Upper San Gabriel Valley,201327,240500,Upper San Gabriel Valley
+Los Angeles,Whittier,234394,269141,Whittier
+Madera,Chowchilla,6857,7818,Chowchilla
+Madera,Madera,14430,16044,Madera
+Madera,Madera Rural,,6784,region 7
+Madera,Madera Southeast,4581,3542,Madera Southeast
+Madera,Madera West,,1479,Madera West
+Madera,Oakhurst-North Fork,4380,5852,Oakhurst-North Fork
+Madera,Dairyland,2478,,region 7
+Madera,Madera North,3428,,region 7
+Madera,Madera Southwest,4314,,region 7
+Marin,Lucas-Gallinas Valley,14278,14905,region 6
+Marin,Mill Valley,17533,22278,region 6
+Marin,Northwest,1787,2266,Northwest Marin
+Marin,Novato,,39380,Northeast Marin
+Marin,Ross Valley,46484,56649,Ross Valley
+Marin,San Geronimo Valley,2089,2952,region 6
+Marin,San Rafael,22094,41259,San Rafael
+Marin,Sausalito,9489,8839,region 6
+Marin,Tiburon,9158,14754,region 6
+Marin,West,2203,2756,Southwest Marin
+Marin,Northeast,21705,,Northeast Marin
+Mariposa,Coulterville,570,719,Coulterville
+Mariposa,Mariposa,3404,3876,Mariposa
+Mariposa,Yosemite,1090,1420,Yosemite
+Mendocino,Covelo,1540,1504,Covelo
+Mendocino,Fort Bragg,7019,7796,Fort Bragg
+Mendocino,Hopland,1643,1501,Hopland
+Mendocino,Laytonville-Leggett,3554,2615,Laytonville-Leggett
+Mendocino,Mendocino-Anderson,5947,5623,Mendocino-Anderson
+Mendocino,Point Arena,2725,2458,Point Arena
+Mendocino,Redwood-Potter,4632,5922,Redwood-Potter
+Mendocino,Ukiah,9900,10095,Ukiah
+Mendocino,Ukiah Rural-Talmage,7738,7442,Ukiah
+Mendocino,Willits,6361,6145,Willits
+Merced,All divisions,90446,104629,county
+Modoc,Adin-Lookout,1419,1071,Adin-Lookout
+Modoc,Alturas,4168,3900,Alturas
+Modoc,Surprise Valley,1348,1173,Surprise Valley
+Modoc,Tule Lake,1373,1325,Tule Lake
+Mono,Mono North,808,1127,Mono North
+Mono,Mono South,1405,2889,Mono South
+Monterey,All divisions,198351,250071,county
+Napa,All divisions,65890,79140,county
+Nevada,Donner,2159,2528,Donner
+Nevada,Grass Valley,13425,17554,Grass Valley
+Nevada,Nevada,5327,6264,Nevada City
+Orange,All divisions,703925,1420386,county
+Placer,Auburn,18090,20083,Auburn
+Placer,Colfax-Summit,5855,7490,Colfax-Summit
+Placer,Foresthill-Back Country,1266,1247,Foresthill-Back Country
+Placer,Lake Tahoe,3248,6239,Lake Tahoe
+Placer,Loomis Basin-Folsom Lake,8157,15645,Loomis Basin-Folsom Lake
+Placer,Roseville,13421,19889,Roseville
+Placer,West Valley,6961,6713,West Valley
+Plumas,Chester,1963,2104,Chester
+Plumas,Greenville,2514,2121,Greenville
+Plumas,Portola,2728,2759,Portola
+Plumas,Quincy,4415,4723,Quincy
+Riverside,Cathedral City-Palm Desert,10218,21725,Cathedral City-Palm Desert
+Riverside,Chuckwalla,2564,4147,Chuckwalla
+Riverside,Coachella Valley,27265,38411,Coachella Valley
+Riverside,Corona,13336,34893,Corona
+Riverside,Desert Hot Springs,3037,5927,Desert Hot Springs
+Riverside,Edgemont-Sunnymead,16046,18864,region 85
+Riverside,Elsinore Valley,5971,9232,Elsinore Valley
+Riverside,Hemet-San Jacinto,17352,34368,Hemet-San Jacinto
+Riverside,Idyllwild,1842,3048,Idyllwild
+Riverside,Jurupa,25357,37095,Jurupa
+Riverside,Lake Mathews,7723,9235,Lake Mathews
+Riverside,Murrieta,1998,2769,Murrieta
+Riverside,Norco,6525,14511,Norco
+Riverside,Palm Springs,13468,20936,Palm Springs
+Riverside,Palo Verde,12523,12250,Palo Verde
+Riverside,Perris Valley,9783,22564,Perris Valley
+Riverside,Riverside,84332,142247,Riverside
+Riverside,San Gorgonio Pass,20764,26852,San Gorgonio Pass
+Riverside,Alvord,23699,,region 85
+Riverside,Temescal,2388,,region 85
+Sacramento,Delta,6089,4653,Delta
+Sacramento,Elk Grove,9789,19024,Elk Grove
+Sacramento,Folsom,7153,8189,Folsom
+Sacramento,Franklin,28703,3225,region 7
+Sacramento,Galt,4927,8003,Galt
+Sacramento,Mather,23321,47990,Mather
+Sacramento,Natomas,8896,899,region 7
+Sacramento,North Highlands,25914,39817,region 7
+Sacramento,Rio Linda,12183,12694,region 7
+Sacramento,Sacramento,191667,282987,Sacramento
+Sacramento,San Juan,143680,203364,Sacramento
+Sacramento,Sloughhouse,717,653,Sloughhouse
+Sacramento,North Sacramento,39739,,region 7
+San Benito,All divisions,15396,18226,county
+San Bernardino,Adelanto,7187,11297,region 14
+San Bernardino,Alta Loma-Etiwanda,3953,10547,region 85
+San Bernardino,Apple Valley-Lucerne Valley,7460,12503,region 14
+San Bernardino,Arrowhead,4026,9719,Arrowhead
+San Bernardino,Barstow,11644,17442,region 14
+San Bernardino,Big Bear,4015,7830,Big Bear
+San Bernardino,Chino,20181,30874,region 85
+San Bernardino,Colton,18808,28299,region 85
+San Bernardino,Crestmore-Bloomington,9581,9467,region 85
+San Bernardino,Cucamonga,6954,5768,region 85
+San Bernardino,East Highland,1123,842,region 85
+San Bernardino,Fontana,40597,49422,region 85
+San Bernardino,Hesperia,3435,7646,region 14
+San Bernardino,Highland,16443,25279,region 85
+San Bernardino,Loma Linda-Bryn Mawr,6109,8694,region 85
+San Bernardino,Mentone,3228,3897,region 85
+San Bernardino,Mojave Valley,16277,16068,region 14
+San Bernardino,Montclair,17529,27673,region 85
+San Bernardino,Mount Baldy-Wrightwood,1192,2107,Mount Baldy-Wrightwood
+San Bernardino,Needles,6256,5872,Needles
+San Bernardino,Newberry-Baker,2479,1917,Newberry-Baker
+San Bernardino,Ontario,46617,64167,Ontario
+San Bernardino,Ontario Southeast,2522,3630,region 85
+San Bernardino,Redlands,26829,36355,region 85
+San Bernardino,Redlands West,906,824,region 85
+San Bernardino,Red Mountain-Trona,5698,10065,Red Mountain-Trona
+San Bernardino,Rialto,18567,28370,region 85
+San Bernardino,Rialto North,2158,5156,region 85
+San Bernardino,San Bernardino,92402,117144,San Bernardino
+San Bernardino,San Bernardino East,19988,21380,region 85
+San Bernardino,San Bernardino Southeast,5602,4321,region 85
+San Bernardino,Twentynine Palms-Morongo Valley,15691,24103,Twentynine Palms-Morongo Valley
+San Bernardino,Upland,18537,37570,region 85
+San Bernardino,Victorville,8189,11745,region 14
+San Bernardino,Vineyard,2845,3085,region 85
+San Bernardino,Yucaipa,13157,22994,Yucaipa
+San Bernardino,San Bernardino Northwest,12936,,region 85
+San Bernardino,Grand Terrace,2470,,region 85
+San Diego,All divisions,1033011,1357854,county
+San Francisco,All divisions,740316,715674,county
+San Joaquin,All divisions,249989,290208,county
+San Luis Obispo,All divisions,81044,105690,county
+San Mateo,Atherton,7717,8085,region 6
+San Mateo,Bayshore-Brisbane,6682,3017,region 6
+San Mateo,Belmont,15996,23667,region 6
+San Mateo,Burlingame,25083,28053,region 6
+San Mateo,Daly City,50982,73637,region 6
+San Mateo,Hillsborough,7554,8753,region 6
+San Mateo,Menlo Park,48529,51586,region 6
+San Mateo,Millbrae,15873,20856,region 6
+San Mateo,Pacifica,21690,36715,place: Pacifica
+San Mateo,Redwood City,62898,72640,region 6
+San Mateo,San Bruno,29063,36254,region 6
+San Mateo,San Carlos,22999,27891,region 6
+San Mateo,San Mateo,73697,92944,San Mateo
+San Mateo,South Coastside,7635,12690,South Coastside
+San Mateo,South San Francisco,40372,47502,South San Francisco
+San Mateo,Woodside-Portola Valley,7617,11944,place: Woodside
+Santa Barbara,Carpinteria Valley,6824,9959,Carpinteria Valley
+Santa Barbara,Cuyama,1344,1212,Cuyama
+Santa Barbara,Goleta,6857,14029,Santa Barbara
+Santa Barbara,Goleta Valley,12169,46155,Santa Barbara
+Santa Barbara,Guadalupe,4190,3858,Guadalupe
+Santa Barbara,Lompoc Valley,17194,32659,Lompoc Valley
+Santa Barbara,Mission Canyon,1972,2320,Santa Barbara
+Santa Barbara,Montecito,6663,7747,Santa Barbara
+Santa Barbara,Santa Barbara,58770,70215,Santa Barbara
+Santa Barbara,Santa Maria,20027,32749,Santa Maria Valley
+Santa Barbara,Santa Maria Valley,26490,35093,Santa Maria Valley
+Santa Barbara,Santa Ynez Valley,6462,8328,Santa Ynez Valley
+Santa Clara,All divisions,642315,1064714,county
+Santa Cruz,Capitola-Live Oak,11163,20499,region 6
+Santa Cruz,Pajaro,12906,15471,Watsonville
+Santa Cruz,San Lorenzo Valley,7509,12204,San Lorenzo Valley
+Santa Cruz,Santa Cruz,25596,32076,Santa Cruz
+Santa Cruz,Scotts Valley,3437,7696,region 1
+Santa Cruz,Seaside,1355,1338,Seaside
+Santa Cruz,Soquel-Aptos,8960,19937,place: Aptos
+Santa Cruz,Watsonville,13293,14569,Watsonville
+Shasta,Anderson-Cottonwood,11414,15134,Redding-Anderson
+Shasta,Central Shasta,2703,3501,Central Shasta
+Shasta,East Shasta,4293,5280,East Shasta
+Shasta,Enterprise,17463,24838,Redding-Anderson
+Shasta,Redding,12773,16659,Redding-Anderson
+Shasta,Sacramento Canyon,1061,1164,Sacramento Canyon
+Shasta,Shasta Dam,7689,8534,Redding-Anderson
+Shasta,Southwest Shasta,2072,2530,Southwest Shasta
+Sierra,East Sierra,,1404,East Sierra
+Sierra,West Sierra,,961,West Sierra
+Sierra,Sierra,2247,,county
+Siskiyou,Butte Valley,1893,1718,Butte Valley
+Siskiyou,Dunsmuir,3646,2819,Dunsmuir
+Siskiyou,Etna,2141,2211,Etna
+Siskiyou,Fort Jones,1074,1275,Fort Jones
+Siskiyou,Happy Camp,2459,2782,Happy Camp
+Siskiyou,Hornbrook-Hilt,1040,978,Hornbrook-Hilt
+Siskiyou,McCloud-Medicine Lake,2651,2046,McCloud-Medicine Lake
+Siskiyou,Montague,1628,1900,Montague
+Siskiyou,Mount Shasta,3396,3847,Mount Shasta
+Siskiyou,Tule Lake,1719,1535,Tule Lake
+Siskiyou,Weed,4111,4067,Weed
+Siskiyou,Yreka City,7127,8047,Yreka
+Solano,Benicia,6361,8888,region 6
+Solano,Dixon,5388,7780,Dixon
+Solano,Fairfield-Suisun,30239,49249,Fairfield-Suisun
+Solano,Green Valley-Cordelia,1229,1655,region 6
+Solano,Rio Vista,4760,4136,Rio Vista
+Solano,Vacaville,17648,25224,Vacaville
+Solano,Vallejo,60877,66733,Vallejo
+Solano,Vallejo Rural,8095,6276,region 6
+Sonoma,Cloverdale-Geyserville,7889,7881,Cloverdale-Geyserville
+Sonoma,Healdsburg,11542,13446,Healdsburg
+Sonoma,Petaluma,14035,24870,Petaluma
+Sonoma,Petaluma Rural,13193,19619,Petaluma
+Sonoma,Russian River-Coastal,8119,10077,Russian River-Coastal
+Sonoma,Santa Rosa,31027,52489,Santa Rosa
+Sonoma,Santa Rosa North,12616,14210,Santa Rosa
+Sonoma,Santa Rosa South,16253,20968,Santa Rosa
+Sonoma,Sebastopol,13168,17206,Sebastopol
+Sonoma,Sonoma,19533,24119,Sonoma
+Stanislaus,All divisions,157294,194506,county
+Sutter,All divisions,33380,41935,county
+Tehama,Antelope-Los Robles,4080,5388,Red Bluff
+Tehama,Corning,5678,6508,Corning
+Tehama,East Tehama,707,872,East Tehama
+Tehama,Los Molinos-Vina,1914,1986,region 7
+Tehama,Red Bluff,12314,14158,Red Bluff
+Tehama,West Tehama,612,605,West Tehama
+Trinity,All divisions,9706,7615,county
+Tulare,Dinuba,14253,16076,Dinuba
+Tulare,Earlimart,7628,7180,Earlimart
+Tulare,Exeter,11964,12021,Exeter
+Tulare,Ivanhoe,5033,4701,Ivanhoe
+Tulare,Lindsay,8912,8600,Lindsay
+Tulare,Orosi-Cutler,7212,8319,Orosi-Cutler
+Tulare,Pixley,4018,3651,Pixley
+Tulare,Porterville,20330,29804,Porterville
+Tulare,Porterville South,8590,4542,region 7
+Tulare,Springville-Johnsondale,2722,2877,Springville-Johnsondale
+Tulare,Strathmore,4434,4353,Strathmore
+Tulare,Terra Bella,2287,2651,Terra Bella
+Tulare,Tipton,4825,4193,Tipton
+Tulare,Tulare,13824,21343,Tulare
+Tulare,Tulare East,4071,3075,region 7
+Tulare,Tulare West,7563,4694,region 7
+Tulare,Visalia,15791,34967,Visalia
+Tulare,Visalia East,4887,5013,region 7
+Tulare,Visalia West,14203,3553,region 7
+Tulare,Woodlake-Three Rivers,5856,6709,Woodlake-Three Rivers
+Tuolumne,Groveland,855,884,Groveland
+Tuolumne,Sonora,7913,12498,Sonora
+Tuolumne,Stanislaus-Yosemite,726,786,Stanislaus-Yosemite
+Tuolumne,Twain Harte-Tuolumne,4910,8001,Twain Harte-Tuolumne
+Ventura,All divisions,199138,376430,county
+Yolo,All divisions,65727,91788,county
+Yuba,Linda,11725,19438,Linda
+Yuba,Marysville,12428,12535,Marysville
+Yuba,Olivehurst-Arboga,6276,9036,Olivehurst
+Yuba,Wheatland,1649,1943,Wheatland
+Yuba,Yuba Foothills,1781,1784,Yuba Foothills

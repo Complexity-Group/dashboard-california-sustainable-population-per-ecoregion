@@ -16,10 +16,10 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 var(--se
 h1{font-weight:300;font-size:clamp(2.7rem,6.3vw,4.9rem);line-height:.98;letter-spacing:-.035em;margin:0}
 h1 span{display:block}h1 .it{font-style:italic;padding-left:.75em}
 .hero p{margin:0 0 .2em;font-size:1.12rem;line-height:1.55;color:var(--ink2)}
-p{margin:0 0 14px;max-width:64ch}
+p{margin:0 0 14px}
 .intro{padding-top:56px;padding-bottom:36px}
 .eyebrow{font:700 .75rem/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin:0 0 14px}.eyebrow b{font-weight:500;color:var(--ink3);letter-spacing:.04em;margin-right:12px}
-h2.big{font-weight:600;font-size:clamp(1.75rem,3.7vw,2.7rem);line-height:1.18;letter-spacing:-.018em;margin:0 0 18px;max-width:24ch;text-wrap:balance}
+h2.big{font-weight:600;font-size:clamp(1.75rem,3.7vw,2.7rem);line-height:1.18;letter-spacing:-.018em;margin:0 0 18px;text-wrap:pretty}
 mark{white-space:nowrap;background:var(--mint);color:inherit;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .intro>p:not(.eyebrow){color:var(--ink2);font-size:1.08rem}
 .frame{max-width:1216px;margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
@@ -35,7 +35,7 @@ thead th{font:500 .75rem/1.4 var(--sans);letter-spacing:.06em;text-transform:upp
 tbody th{font-weight:400}th:first-child{text-align:left;padding-left:0}tr.t th{font-weight:600}tr.t td{font-weight:700}tr:last-child>*{border-bottom:0}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--new)}
 footer dl{margin:0}footer .f{display:grid;grid-template-columns:33.333% 1fr}
-footer dt{padding:22px 30px;font:700 .75rem/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase}footer dd{margin:0;padding:19px 30px 6px;border-left:1px solid var(--rule);color:var(--ink2);font-size:1rem;min-width:0}footer dd p{max-width:76ch}
+footer dt{padding:22px 30px;font:700 .75rem/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase}footer dd{margin:0;padding:19px 30px 6px;border-left:1px solid var(--rule);color:var(--ink2);font-size:1rem;min-width:0}
 .csv:focus-visible,a:focus-visible,.opts button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .top{position:sticky;top:0;z-index:5;background:var(--page)}
 .top::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--fade)}
@@ -123,3 +123,25 @@ html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 @media(max-width:760px){.frame,.bar{border-left:1px solid var(--rule);border-right:1px solid var(--rule)}}
 @media(max-width:700px){:root{--edge:12px}.w,.hd,.bd,footer dt,footer dd,.set>div{padding-left:14px;padding-right:14px}.kpi{padding-left:14px;padding-right:14px}.up{right:14px}}
 @media(max-width:360px){mark,h1,h2{white-space:normal;overflow-wrap:break-word}footer dd a{overflow-wrap:anywhere}}
+
+/* Decade buttons, kept in view under the site header */
+.when{position:sticky;top:63px;z-index:4;background:var(--page)}.when::after{content:"";position:absolute;bottom:0;left:calc(50% - 50vw);width:100vw;height:1px;background:var(--fade)}
+.when-in{display:grid;grid-template-columns:repeat(8,1fr);margin:0 var(--edge);border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.when button{height:54px;padding:0;font:500 .84rem/1 var(--sans);color:var(--ink);background:none;border:0;border-left:1px solid var(--rule);cursor:pointer}.when button:first-child{border-left:0}
+.when button:hover{background:#e0dcd2}.when button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.when button:focus-visible{outline:3px solid var(--focus);outline-offset:-5px}.when button[aria-pressed=true]:focus-visible{outline-color:var(--mint)}
+html{scroll-padding-top:117px}
+/* Trend chart */
+.chart{position:relative}.chart>svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.chart>svg:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.chart text{fill:var(--ink2);font:500 12px var(--sans)}.chart .name{fill:var(--ink);font-weight:600;font-size:13px;paint-order:stroke;stroke:var(--page);stroke-width:4px}
+.chart .grid{stroke:#cfcabe}.chart .axis{stroke:var(--rule)}.chart .band{fill:#ddd8cc}.chart .series{fill:none;stroke-width:2.4;stroke-linejoin:round}.chart .rule{stroke:var(--ink2)}.chart .dot{stroke:var(--page);stroke-width:2}
+caption{text-align:left;font:700 .75rem/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;padding:26px 0 6px}
+.avg tr.on td{font-weight:700}
+/* Decades over capacity */
+.full{position:relative;padding:34px 30px 58px}.cross td:nth-child(n+3){border-left:2px solid var(--page);border-bottom:2px solid var(--page);text-align:center}
+.cross th:nth-child(n+3){text-align:center;text-transform:none;letter-spacing:.02em}.cross th:nth-child(2),.cross td:nth-child(2){text-align:left;white-space:nowrap}.cross td:nth-child(2){font:400 1rem/1.3 var(--serif);color:var(--ink2);padding-right:16px}
+@media(max-width:1000px){.cross td:first-child,.cross th:first-child{position:sticky;left:0;background:var(--page);min-width:150px}}
+@media(max-width:860px){.when{top:105px}html{scroll-padding-top:153px}}
+@media(max-width:700px){.full{padding-left:14px;padding-right:14px}.when button{height:48px;font-size:.75rem}}
+@media(max-height:480px){.when{position:relative;top:0}html{scroll-padding-top:0}}
+@media print{.when{display:none}}

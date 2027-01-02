@@ -1,10 +1,11 @@
-"""Rebuild data/regions.js and data/shapes.js from the files in source-files/."""
+"""Rebuild data/regions.js, data/decades.js and data/shapes.js from the files in source-files/."""
 import csv
 import gzip
 import json
 from pathlib import Path
 
 import numpy as np
+import openpyxl
 import rasterio
 import rasterio.features
 import shapely
@@ -15,6 +16,7 @@ from shapely.ops import polylabel, transform, unary_union
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "source-files"
 
+YEARS = range(1961, 2027)
 STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
 # Statewide biocapacity in global hectares, 2022: the Results sheet of
 # source-files/California_Biocapacity_1961-2026.xlsx, from Complexity Group's Ecological Footprint
@@ -37,6 +39,12 @@ EPA_CRS = "+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=23 +lon_0=-96 +ellps=GRS80 +
 
 def projector(src, dst):
     return Transformer.from_crs(src, dst, always_xy=True).transform
+
+
+def project(src, dst):
+    """Like projector, for whole shapes."""
+    to = projector(src, dst)
+    return lambda geom: transform(to, geom)
 
 
 def polygons(geom):
@@ -121,6 +129,74 @@ def land_cover(regions):
     return out
 
 
+def land_cover_by_year():
+    """{year: {code: weighted area}}, as in land_cover. The maps start in 1985."""
+    out = {}
+    with open(RAW / "land_cover_by_region.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(int(r["year"]), {})[int(r["epa_code"])] = {
+                "cropland": int(r["cultivated_crops_ha"]),
+                "forest": int(r["forest_ha"]) + int(r["woody_wetlands_ha"]),
+                "grazing": int(r["grassland_ha"]) + int(r["pasture_hay_ha"])
+                + SHRUB * int(r["shrubland_ha"])}
+    return out
+
+
+def statewide_by_year():
+    """Capacity by land type, its range, population and footprint per person for 1961 to 2026."""
+    with open(RAW / "footprint_by_year.csv", encoding="utf-8", newline="") as f:
+        footprint = {int(r["year"]): float(r["footprint_gha_per_person"]) for r in csv.DictReader(f)}
+    book = openpyxl.load_workbook(RAW / "California_Biocapacity_1961-2026.xlsx", data_only=True)
+    out = {}
+    for r in book["Results"].iter_rows(values_only=True):
+        if isinstance(r[0], int):
+            out[r[0]] = {"cropland": r[2] * 1e6, "grazing": r[3] * 1e6, "fishing": r[4] * 1e6,
+                         "forest": r[5] * 1e6, "built": r[6] * 1e6, "capacity": r[7] * 1e6,
+                         "people": r[8], "low": r[15] * r[8], "high": r[16] * r[8],
+                         "footprint": footprint[r[0]]}
+    return out
+
+
+def population_shares(today):
+    """Each region's share of residents, from the censuses and today's estimate, with even change
+    between them."""
+    with open(RAW / "population_by_region.csv", encoding="utf-8", newline="") as f:
+        rows = {int(r["epa_code"]): r for r in csv.DictReader(f)}
+    points = {y: {c: int(r[f"census_{y}"]) for c, r in rows.items()} for y in range(1960, 2030, 10)}
+    points[YEARS[-1]] = today
+    at = sorted(points)
+    share = {c: [points[y][c] / sum(points[y].values()) for y in at] for c in rows}
+    return {y: {c: float(np.interp(y, at, share[c])) for c in rows} for y in YEARS}
+
+
+def decades(regions, today):
+    """Average residents and capacity of each region in each decade, and statewide yearly figures."""
+    cover, state, share = land_cover_by_year(), statewide_by_year(), population_shares(today)
+    assert list(state) == list(YEARS)
+    out = []
+    for start in range(1960, 2030, 10):
+        years = [y for y in YEARS if start <= y < start + 10]
+        # Before the first map, the pattern of 1985 to 1989
+        mapped = [y for y in cover if start <= y < start + 10] or [y for y in cover if y < 1990]
+        area = {c: {t: sum(cover[y][c][t] for y in mapped) for t in ("cropland", "forest", "grazing")}
+                for c in regions}
+        total = {t: sum(a[t] for a in area.values()) for t in ("cropland", "forest", "grazing")}
+        mean = {k: sum(state[y][k] for y in years) / len(years) for k in state[years[0]]}
+        rows = {}
+        for c in regions:
+            gha = sum(mean[t] * area[c][t] / total[t] for t in total)
+            gha += mean["fishing"] * FISHING.get(c, 0) / 100
+            gha += sum(state[y]["built"] * share[y][c] for y in years) / len(years)
+            rows[c] = {"people": round(sum(state[y]["people"] * share[y][c] for y in years) / len(years)),
+                       "capacity_gha": round(gha)}
+        assert abs(sum(r["capacity_gha"] for r in rows.values()) - mean["capacity"]) < 50
+        out.append({"id": f"{start}s", "from": years[0], "to": years[-1],
+                    "footprint": round(mean["footprint"], 2), "low_gha": round(mean["low"]),
+                    "high_gha": round(mean["high"]), "regions": rows})
+    yearly = [[y, s["people"], round(s["capacity"]), s["footprint"]] for y, s in state.items()]
+    return out, yearly
+
+
 def outlines(regions, width=460):
     """Simplified SVG paths and label positions."""
     codes = list(regions)
@@ -157,6 +233,11 @@ def main():
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/regions.js").write_text("window.REGIONS = " + json.dumps(rows, indent=1) + ";\n")
     (ROOT / "data/shapes.js").write_text("window.SHAPES = " + json.dumps(outlines(regions)) + ";\n")
+    by_decade, yearly = decades(regions, people)
+    (ROOT / "data/decades.js").write_text(
+        "window.DECADES = [\n" + ",\n".join(json.dumps(d) for d in by_decade) + "\n];\n"
+        "// Year, residents, capacity in global hectares, California's footprint per person\n"
+        "window.YEARLY = [\n" + ",\n".join(json.dumps(r) for r in yearly) + "\n];\n")
     print(f"Wrote {len(rows)} regions")
 
 

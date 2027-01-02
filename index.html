@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/icon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg">
 <link rel="canonical" href="https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/">
-<meta name="description" content="An interactive estimate of how many people each of California’s 13 ecoregions could support, depending on how much land is left for nature and how much each person uses.">
-<link rel="stylesheet" href="styles.css?v=20270102f">
+<meta name="description" content="An interactive estimate of how many people each of California’s 13 ecoregions could support, today and in each decade since the 1960s, depending on how much land is left for nature and how much each person uses.">
+<link rel="stylesheet" href="styles.css?v=20270102g">
 </head>
 <body>
 <a class="site-skip" href="#main">Skip to the page</a>
@@ -16,18 +16,18 @@
 <a class="site-logo" href="/"><img src="/logo.svg" width="50" height="50" alt=""><span>Complexity<br>Group</span></a>
 <nav aria-label="Main"><a href="/#about">About</a><a href="/#approach">Approach</a><a href="/#projects">Projects</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a class="give" href="/donate/">Donate <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2H10V8"/></svg></a></nav>
 </div></header>
-<div class="top" role="region" aria-label="Page title and sections"><div class="bar"><a class="mark" href="#title">California ecoregion capacity</a><nav aria-label="Page sections"><a href="#map">Map</a><a href="#table">Regions</a><a href="#notes">Method</a><a href="#cite">Cite</a></nav></div></div>
+<div class="top" role="region" aria-label="Page title and sections"><div class="bar"><a class="mark" href="#title">California ecoregion capacity</a><nav aria-label="Page sections"><a href="#trend">Trend</a><a href="#map">Map</a><a href="#table">Regions</a><a href="#notes">Method</a><a href="#cite">Cite</a></nav></div></div>
 <main id="main">
 <header class="hero w">
 <h1 id="title"><span>How many people could each</span><span class="it">California ecoregion support?</span></h1>
-<div class="about"><p>An estimate for 13 ecoregions, each living on its own land and waters. Two settings drive it: how much is left for nature, and how much each person uses.</p>
+<div class="about"><p>This is an estimate for 13 ecoregions, each living on its own land and waters, today and in each decade since the 1960s. Two settings drive it: how much is left for nature, and how much each person uses.</p>
 <div class="pi"><a href="https://www.linkedin.com/in/garry-sotnik/"><img src="/photos/garry-sotnik.jpg" width="320" height="320" alt=""><span>Dr. Garry Sotnik</span></a><span class="role">Principal Investigator</span></div></div>
 </header>
-<div class="line"></div>
+<div class="when line"><div class="when-in" role="group" aria-label="Choose a decade or today"><button type="button" data-period="1960s">1960s</button><button type="button" data-period="1970s">1970s</button><button type="button" data-period="1980s">1980s</button><button type="button" data-period="1990s">1990s</button><button type="button" data-period="2000s">2000s</button><button type="button" data-period="2010s">2010s</button><button type="button" data-period="2020s">2020s</button><button type="button" data-period="now">Today</button></div></div>
 <div class="intro w" id="finding">
-<p class="eyebrow">Statewide result</p>
-<h2 class="big">California’s own land and waters could support about <mark><span data-out="t-supports">—</span> people</mark></h2>
-<p>That is with the settings below. About <span data-out="t-now">—</span> people live there now.</p>
+<p class="eyebrow">Statewide result, <span data-out="t-when">today</span></p>
+<h2 class="big" aria-live="polite"><span data-out="t-lead">California’s own land and waters could support about</span> <mark><span data-out="t-supports">—</span> people</mark></h2>
+<p data-out="t-detail"></p>
 </div>
 <div class="frame">
 <section class="set line" id="controls">
@@ -42,35 +42,46 @@
 <p class="eyebrow"><b>02</b>People</p>
 <div class="top-row"><label for="footprint">Living standard</label><span class="val" data-out="v-footprint">—</span></div>
 <input type="range" id="footprint" min="1" max="9" step="0.1" value="2.6">
-<p class="sub">Ecological footprint per person, in global hectares (gha): the productive land and sea it takes to supply one person and absorb their carbon. The options below are for 2022.</p>
-<div class="opts"><button type="button" data-set="footprint" data-val="1.5">1.5 Fair global share</button><button type="button" data-set="footprint" data-val="2.6">2.6 World average</button><button type="button" data-set="footprint" data-val="4.4">4.4 Germany</button><button type="button" data-set="footprint" data-val="6">6.0 California</button><button type="button" data-set="footprint" data-val="7.5">7.5 United States</button></div>
+<p class="sub">Ecological footprint per person, in global hectares (gha): the productive land and sea it takes to supply one person and absorb their carbon. The options below are for 2022, except that California’s is for the decade you choose.</p>
+<div class="opts"><button type="button" data-set="footprint" data-val="1.5">1.5 Fair global share</button><button type="button" data-set="footprint" data-val="2.6">2.6 World average</button><button type="button" data-set="footprint" data-val="4.4">4.4 Germany</button><button type="button" data-california data-out="california">6.0 California</button><button type="button" data-set="footprint" data-val="7.5">7.5 United States</button></div>
 </div>
 <a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></section>
 <section class="kpis line" id="totals">
-<div class="kpi"><div class="l">Population ÷ capacity</div><div class="v" data-out="t-ratio">—</div><div class="n">Today’s population compared with what the state could support</div></div>
+<div class="kpi"><div class="l">Population ÷ capacity</div><div class="v" data-out="t-ratio">—</div><div class="n" data-out="n-ratio">—</div></div>
 <div class="kpi"><div class="l">Regions over capacity</div><div class="v" data-out="t-over">—</div><div class="n">Of 13 ecoregions with more people than they could support</div></div>
-<div class="kpi"><div class="l">Footprint that would fit</div><div class="v" data-out="t-fit">—</div><div class="n">Footprint per person (gha) at which today’s population would fit</div></div>
+<div class="kpi"><div class="l">Footprint that would fit</div><div class="v" data-out="t-fit">—</div><div class="n" data-out="n-fit">—</div></div>
 </section>
+<section class="sec line" id="trend">
+<div class="hd"><p class="eyebrow"><b>03</b>Trend</p><h2>Residents and capacity since 1961</h2><p class="sub" data-out="trend-text"></p><div class="key"><span><i style="background:var(--old)"></i>Residents</span><span><i style="background:var(--new)"></i>People California could support</span></div></div>
+<div class="bd"><div class="chart" data-out="chart"></div>
+<div class="tblwrap"><table class="avg"><caption>Yearly average in each decade</caption><thead><tr><th scope="col">Decade</th><th scope="col">Residents</th><th scope="col">Could support</th><th scope="col">Residents ÷ capacity</th><th scope="col">California’s footprint (gha per person)</th></tr></thead><tbody data-out="avg-rows"></tbody></table></div></div>
+<a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></section>
 <section class="sec line" id="map">
-<div class="hd"><p class="eyebrow"><b>03</b>Map</p><h2>Where people exceed local capacity</h2><p class="sub">Residents today divided by the number the region could support. Numbers on the map match the codes in the table.</p><div class="key"><span><i style="background:#3d5ea3"></i>Under 0.5×</span><span><i style="background:#93abdf"></i>0.5–1×</span><span><i style="background:#efc384"></i>1–2×</span><span><i style="background:#c96f2e"></i>2–5×</span><span><i style="background:#8a3410"></i>Over 5×</span></div></div>
+<div class="hd"><p class="eyebrow"><b>04</b>Map</p><h2>Where people exceed local capacity</h2><p class="sub">The colors show the residents <span data-out="t-when">today</span> divided by the number the region could support. Numbers on the map match the codes in the table.</p><div class="key"><span><i style="background:#3d5ea3"></i>Under 0.5×</span><span><i style="background:#93abdf"></i>0.5–1×</span><span><i style="background:#efc384"></i>1–2×</span><span><i style="background:#c96f2e"></i>2–5×</span><span><i style="background:#8a3410"></i>Over 5×</span></div></div>
 <div class="bd"><div class="ec-map" data-out="map"></div></div>
 <a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></section>
 <section class="sec line" id="table">
-<div class="hd"><p class="eyebrow"><b>04</b>Regions</p><h2>Region by region</h2><p class="sub">Sorted by the number of people each could support.</p></div>
-<div class="bd"><table><thead><tr><th scope="col">Ecoregion (map code)</th><th scope="col">People now</th><th scope="col">Could support</th><th scope="col">Now ÷ could</th></tr></thead><tbody data-out="rows"></tbody></table></div>
+<div class="hd"><p class="eyebrow"><b>05</b>Regions</p><h2>Region by region, <span data-out="t-when">today</span></h2><p class="sub">The regions are sorted by the number of people each could support.</p></div>
+<div class="bd"><table><thead><tr><th scope="col">Ecoregion (map code)</th><th scope="col">Residents</th><th scope="col">Could support</th><th scope="col">Residents ÷ capacity</th></tr></thead><tbody data-out="rows"></tbody></table></div>
+<a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></section>
+<section class="full line" id="crossing">
+<p class="eyebrow"><b>06</b>Turning points</p><h2>When each region went over capacity</h2><p class="sub">The table shows residents divided by the number the region could support, on average in each decade, with the settings above. A region is over capacity when the figure is above 1. Any figure could be off by half or more, so a region near 1 may have gone over in an earlier or later decade.</p>
+<div class="tblwrap"><table class="cross"><thead><tr><th scope="col">Ecoregion (map code)</th><th scope="col">Over capacity</th><th scope="col">1960s</th><th scope="col">1970s</th><th scope="col">1980s</th><th scope="col">1990s</th><th scope="col">2000s</th><th scope="col">2010s</th><th scope="col">2020s</th></tr></thead><tbody data-out="cross-rows"></tbody></table></div>
 <a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></section>
 </div>
 <div class="end line"></div>
 <footer>
 <dl class="frame">
-<div class="f line" id="notes"><dt>Rough estimates</dt><dd><p>Any one region could be off by half or more. Each region is treated as self-sufficient, with no trade. Water limits and groundwater depletion are not included, so the dry regions and the Central Valley look better than they should.</p><p>The statewide capacity is also uncertain. The estimate for 2022 is 44.9 million global hectares, with an indicative range of 32 to 50 million. With the opening settings, that is 12.1 million people, or between about 8.7 and 13.4 million. The low end reflects the recent drop in measured forest growth, which the estimate does not count.</p></dd></div>
+<div class="f line" id="notes"><dt>Rough estimates</dt><dd><p>Any one region could be off by half or more. Each region is treated as self-sufficient, with no trade. Water limits and groundwater depletion are not included, so the dry regions and the Central Valley look better than they should.</p><p>The statewide capacity is also uncertain. The estimate for 2022 is 44.9 million global hectares, with an indicative range of 32 to 50 million. With the opening settings, that is 12.1 million people, or between about 8.7 and 13.4 million. The low end reflects the recent drop in measured forest growth, which the estimate does not count.</p><p>The earlier decades are rougher. With the opening settings, the indicative range is 8.6 to 12.2 million people around 10.9 million in the 1960s, and 11.8 to 13.7 million around 12.4 million in the 1990s. Land-cover maps start in 1985, so the decades before the 1990s divide the land among the regions as it was from 1985 to 1989. Farmland on the Southern California coast has shrunk since 1985. If it was already shrinking before then, the coast could support more people in the 1960s and 1970s than the page shows, and the Central Valley fewer. The Central Valley and the Mojave were close to their limits when they went over, so the decade could be different for them.</p></dd></div>
 <div class="f line"><dt>Method</dt><dd><details><summary>How the numbers are worked out</summary><p>People supported = biological capacity × (1 − share reserved) ÷ footprint per person.</p>
-<p>The state’s capacity by land type is for 2022. It comes from Complexity Group’s <a href="https://www.complexitygroup.org/dashboard-california-ecological-footprint/">California’s Ecological Footprint</a> dashboard, which follows Global Footprint Network’s 2013 method, uses yearly records of California’s harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates. Forest is counted as growing by the same amount every year, as is usual in these accounts. Cropland, forest and grazing capacity is split among regions by the area of each type on a 2022 land-cover map, which ignores differences in productivity. Shrubland counts as a quarter of its area for grazing. Fishing capacity, part of which comes from lakes and rivers, is split among the three coastal regions by assumption. Built-up land follows current population.</p>
+<p>For “Today”, the state’s capacity by land type is for 2022. For each decade, it is the average of the yearly capacity. Both come from Complexity Group’s <a href="https://www.complexitygroup.org/dashboard-california-ecological-footprint/">California’s Ecological Footprint</a> dashboard (version 2.16.2), which follows Global Footprint Network’s 2013 method, uses yearly records of California’s harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates. Forest is counted as growing by the same amount every year, as is usual in these accounts. Cropland, forest and grazing capacity is split among regions by the area of each type on land-cover maps, which ignores differences in productivity. “Today” uses the map for 2022, and each decade uses all its yearly maps. Shrubland counts as a quarter of its area for grazing. Fishing capacity, part of which comes from lakes and rivers, is split among the three coastal regions by assumption. Built-up land follows population.</p>
 <p>Current population assigns each 2020 census block group to the ecoregion at its center of population. The counts follow each county’s growth to July 2025 and are scaled to the state’s 39.2 million (July 2026). Boundaries are the US EPA’s Level III ecoregions.</p>
+<p>Earlier population comes from the censuses of 1960 to 2010. The counts for 2000 and 2010 place each block group at its center of population, and those for 1990 place each block. The 1980 census lists people by tract, and each tract is divided among the regions as it was in 1990. The printed tables for 1960 and 1970 list people by county division, and each division is divided as it was in 1980. As a test, the 1980 population was worked out from county divisions too, and every region was within 4% of the count by tract. Between censuses, each region’s share of the state changes evenly.</p>
+<p>The figures for the 2020s cover 2020 to 2026, and those for 2025 and 2026 are partly projected. “Today” sets the residents of July 2026 against the capacity of 2022, the latest year calculated from full records, so it differs a little from the average for the 2020s.</p>
 <p>The living-standard options are from the National Footprint and Biocapacity Accounts, 2026 Edition, except California, which is from the same Complexity Group dashboard and uses a different method. California’s 6.0 is an estimate, with an indicative range of 5.4 to 6.6.</p></details><p></p></dd></div>
 <div class="f line" id="cite"><dt>How to cite</dt><dd><p>Complexity Group. (2027). <em>California Sustainable Population Ecoregion Capacity</em> [Interactive dashboard]. <a href="https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/">https://www.complexitygroup.org/<wbr>dashboard-california-sustainable-population-per-ecoregion/</a></p></dd></div>
 <div class="f line" id="disclosure"><dt>Acknowledgements</dt><dd><p>Complexity Group used Claude (Opus 5.6, Anthropic) to create this dashboard.</p></dd></div>
-<div class="f line"><dt>Sources</dt><dd><p>Complexity Group and Global Footprint Network (biocapacity); York University, FoDaFo and Global Footprint Network (national and world footprints); US EPA Level III ecoregions; US Geological Survey, Annual National Land Cover Database, Collection 1.2 (land cover, 2022); US Census Bureau (population).</p></dd></div>
+<div class="f line"><dt>Sources</dt><dd><p>Complexity Group and Global Footprint Network (biocapacity); York University, FoDaFo and Global Footprint Network (national and world footprints); US EPA Level III ecoregions; US Geological Survey, Annual National Land Cover Database, Collection 1.2 (land cover, 1985 to 2025); US Census Bureau (population, censuses of 1960 to 2020 and estimates to 2026).</p></dd></div>
 <div class="f line"><dt>License</dt><dd><p><a href="https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion/blob/main/LICENSE">GNU General Public License v3.0</a>. Source data remain under their own terms. <a href="https://github.com/Complexity-Group/dashboard-california-sustainable-population-per-ecoregion">Source code and data</a>. See also <a href="https://www.complexitygroup.org/dashboard-california-ecological-footprint/">California’s Ecological Footprint</a>.</p><a class="up" href="#top">Back to top <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1M2 5L6 1L10 5"/></svg></a></dd></div>
 </dl>
 <div class="end line"></div>
@@ -87,7 +98,8 @@
 <noscript>This page needs JavaScript.</noscript>
 <script src="data/regions.js?v=20270102"></script>
 <script src="data/shapes.js"></script>
-<script src="app.js"></script>
+<script src="data/decades.js?v=20270102"></script>
+<script src="app.js?v=20270102"></script>
 <!-- Counts visits. The file is in the main site's repository. -->
 <script src="/analytics.js" async></script>
 </body>
