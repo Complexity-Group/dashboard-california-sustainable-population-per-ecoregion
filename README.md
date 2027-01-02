@@ -75,10 +75,14 @@ The script reads everything it needs from `source-files/`.
 
 Check each provider's terms before commercial use.
 
+## Principal Investigator
+
+[Dr. Garry Sotnik](https://www.linkedin.com/in/garry-sotnik/), shown with photo at the top of the page.
+
 ## How to cite
 
 > Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
-## Research methods disclosure
+## Acknowledgments
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create this dashboard.
