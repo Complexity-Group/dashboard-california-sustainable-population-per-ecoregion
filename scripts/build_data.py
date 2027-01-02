@@ -21,7 +21,7 @@ STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
 # source-files/California_Biocapacity_1961-2026.xlsx, from Complexity Group's Ecological Footprint
 # dashboard: https://github.com/Complexity-Group/dashboard-california-ecological-footprint
 BIOCAPACITY = {"cropland": 13_896_799, "forest": 21_429_254, "grazing": 2_914_412,
-               "fishing": 1_798_704, "built": 4_803_791}
+               "fishing": 1_798_704, "built": 4_842_910}
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
 # ASSUMPTION: weight given to partly productive land-cover classes

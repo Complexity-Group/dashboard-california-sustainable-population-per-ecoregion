@@ -8,8 +8,8 @@ window.REGIONS = [
   "forest_gha": 1941632,
   "grazing_gha": 7939,
   "fishing_gha": 719482,
-  "built_gha": 32085,
-  "capacity_gha": 2834568
+  "built_gha": 32346,
+  "capacity_gha": 2834829
  },
  {
   "region": "Central Basin and Range",
@@ -20,8 +20,8 @@ window.REGIONS = [
   "forest_gha": 228523,
   "grazing_gha": 125319,
   "fishing_gha": 0,
-  "built_gha": 3847,
-  "capacity_gha": 585746
+  "built_gha": 3878,
+  "capacity_gha": 585777
  },
  {
   "region": "Mojave",
@@ -32,8 +32,8 @@ window.REGIONS = [
   "forest_gha": 40807,
   "grazing_gha": 645093,
   "fishing_gha": 0,
-  "built_gha": 113477,
-  "capacity_gha": 857399
+  "built_gha": 114401,
+  "capacity_gha": 858323
  },
  {
   "region": "Cascades",
@@ -44,8 +44,8 @@ window.REGIONS = [
   "forest_gha": 1775106,
   "grazing_gha": 7804,
   "fishing_gha": 0,
-  "built_gha": 6861,
-  "capacity_gha": 1841723
+  "built_gha": 6917,
+  "capacity_gha": 1841779
  },
  {
   "region": "Sierra Nevada",
@@ -56,8 +56,8 @@ window.REGIONS = [
   "forest_gha": 5580918,
   "grazing_gha": 191864,
   "fishing_gha": 0,
-  "built_gha": 23924,
-  "capacity_gha": 6036329
+  "built_gha": 24119,
+  "capacity_gha": 6036524
  },
  {
   "region": "Central foothills and coastal mountains",
@@ -68,8 +68,8 @@ window.REGIONS = [
   "forest_gha": 4333931,
   "grazing_gha": 939125,
   "fishing_gha": 629546,
-  "built_gha": 1101867,
-  "capacity_gha": 9422704
+  "built_gha": 1110839,
+  "capacity_gha": 9431676
  },
  {
   "region": "Central Valley",
@@ -80,8 +80,8 @@ window.REGIONS = [
   "forest_gha": 440771,
   "grazing_gha": 366190,
   "fishing_gha": 0,
-  "built_gha": 699509,
-  "capacity_gha": 9987670
+  "built_gha": 705206,
+  "capacity_gha": 9993367
  },
  {
   "region": "Klamath Mountains",
@@ -92,8 +92,8 @@ window.REGIONS = [
   "forest_gha": 4686220,
   "grazing_gha": 15804,
   "fishing_gha": 0,
-  "built_gha": 3195,
-  "capacity_gha": 4823437
+  "built_gha": 3221,
+  "capacity_gha": 4823463
  },
  {
   "region": "Southern California mountains",
@@ -104,8 +104,8 @@ window.REGIONS = [
   "forest_gha": 999985,
   "grazing_gha": 158334,
   "fishing_gha": 0,
-  "built_gha": 14915,
-  "capacity_gha": 1266346
+  "built_gha": 15036,
+  "capacity_gha": 1266467
  },
  {
   "region": "Northern Basin and Range",
@@ -116,8 +116,8 @@ window.REGIONS = [
   "forest_gha": 38163,
   "grazing_gha": 34657,
   "fishing_gha": 0,
-  "built_gha": 62,
-  "capacity_gha": 184398
+  "built_gha": 63,
+  "capacity_gha": 184399
  },
  {
   "region": "Sonoran",
@@ -128,8 +128,8 @@ window.REGIONS = [
   "forest_gha": 17184,
   "grazing_gha": 205414,
   "fishing_gha": 0,
-  "built_gha": 73989,
-  "capacity_gha": 1115315
+  "built_gha": 74592,
+  "capacity_gha": 1115918
  },
  {
   "region": "Southern California coast",
@@ -140,8 +140,8 @@ window.REGIONS = [
   "forest_gha": 409767,
   "grazing_gha": 126742,
   "fishing_gha": 449676,
-  "built_gha": 2728290,
-  "capacity_gha": 4307558
+  "built_gha": 2750507,
+  "capacity_gha": 4329775
  },
  {
   "region": "Eastern Cascades",
@@ -152,7 +152,7 @@ window.REGIONS = [
   "forest_gha": 936248,
   "grazing_gha": 90126,
   "fishing_gha": 0,
-  "built_gha": 1770,
-  "capacity_gha": 1579768
+  "built_gha": 1784,
+  "capacity_gha": 1579782
  }
 ];
