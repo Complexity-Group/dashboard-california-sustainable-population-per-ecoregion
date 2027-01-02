@@ -220,6 +220,8 @@ function render() {
   put('v-reserve', state.reserve + '%');
   put('v-footprint', footprint.toFixed(1) + ' gha');
   put('t-when', period === 'now' ? 'today' : period);
+  // Keeps the "s" of a decade small in a label set in capitals
+  document.querySelector('.eyebrow [data-out="t-when"]').classList.toggle('lc', period !== 'now');
   put('t-lead', period === 'now' ? 'California’s own land and waters could support about'
     : `In the ${period}, California’s own land and waters could ${past ? 'have supported' : 'support'} about`);
   put('t-supports', people(current.supports));

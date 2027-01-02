@@ -1,6 +1,6 @@
-# How Many People Could Each California Ecoregion Support?
+# California Ecoregion Capacity
 
-**Live dashboard:** https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
+**Live dashboard:** https://www.complexitygroup.org/dashboard-california-ecoregion-capacity/
 
 An interactive estimate of how many people each of California's 13 EPA Level III ecoregions could support on its own land and waters, today and in each decade since the 1960s. Two sliders set the assumptions: the share reserved for nature, and the living standard (ecological footprint per person).
 
@@ -31,7 +31,7 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
-- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.1. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
+- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.2. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
 - Cropland, forest, and grazing capacity is split among regions by the area of each type in the Annual National Land Cover Database for 2022: cultivated crops for cropland; forest and woody wetlands for forest; grassland, pasture and hay for grazing, with shrubland at a quarter of its area. **The weight for shrubland is an assumption.**
 - Fishing capacity, part of which comes from lakes and rivers, is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
 - Built-up land follows current population.
@@ -83,7 +83,7 @@ The split among regions is rougher before the 1990s. Cultivated land on the Sout
 
 ## What changed in January 2027
 
-The statewide capacity now matches version 2.16.1 of the Ecological Footprint dashboard, which has the same 2022 results as version 2.15.0. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
+The statewide capacity now matches version 2.16.2 of the Ecological Footprint dashboard. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
 
 | Land type | 2022, before (gha) | 2022, now (gha) | Main reason |
 |---|---|---|---|
@@ -145,7 +145,7 @@ Check each provider's terms before commercial use.
 
 ## How to cite
 
-> Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
+> Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-ecoregion-capacity/
 
 ## Acknowledgements
 
