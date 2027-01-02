@@ -83,6 +83,6 @@ Check each provider's terms before commercial use.
 
 > Complexity Group. (2027). *California Sustainable Population Ecoregion Capacity* [Interactive dashboard]. https://www.complexitygroup.org/dashboard-california-sustainable-population-per-ecoregion/
 
-## Acknowledgments
+## Acknowledgements
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create this dashboard.
