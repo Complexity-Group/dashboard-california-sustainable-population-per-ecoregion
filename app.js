@@ -1,6 +1,6 @@
 'use strict';
 // Starting slider values. Change these to change what the page opens with.
-const DEFAULTS = { reserve: 30, footprint: 2.6 };
+const DEFAULTS = { reserve: 30, footprint: 2.5 };
 // period: 'now' or a decade such as '1990s'. california: use California's own footprint of that time
 const state = { ...DEFAULTS, period: 'now', california: false };
 
@@ -14,8 +14,8 @@ const times = (r) => (r >= 10 ? r.toFixed(0) : r >= 0.1 ? r.toFixed(1) : r.toFix
 const color = (r) => r < 0.5 ? '#3d5ea3' : r < 1 ? '#93abdf' : r < 2 ? '#efc384' : r < 5 ? '#c96f2e' : '#8a3410';
 const cell = (row, text) => { const c = row.insertCell(); c.textContent = text; return c; };
 
-// California's footprint per person today (2022) and in each decade, as shown on the page
-const NOW_FOOTPRINT = 6;
+// California's footprint per person without built-up land, today (2022) and in each decade, as shown
+const NOW_FOOTPRINT = 5.9;
 const PERIODS = { now: { regions: window.REGIONS, footprint: NOW_FOOTPRINT } };
 for (const d of window.DECADES) {
   PERIODS[d.id] = { ...d, footprint: Math.round(d.footprint * 10) / 10,
@@ -181,7 +181,7 @@ function overIn(loads) {
   if (over.length === ids.length) return 'In every decade';
   const a = ids.indexOf(over[0]), b = ids.indexOf(over.at(-1));
   if (b - a + 1 !== over.length) return 'In the ' + over.join(', ');
-  return b === ids.length - 1 ? 'Since the ' + over[0] : a === b ? 'In the ' + over[0] : `${over[0]} to ${over.at(-1)}`;
+  return a === b ? 'In the ' + over[0] : b === ids.length - 1 ? 'Since the ' + over[0] : `${over[0]} to ${over.at(-1)}`;
 }
 
 function renderDecades() {
@@ -208,8 +208,11 @@ function renderDecades() {
     return tr;
   }));
   const a = all[0].e, b = all.at(-1).e;
+  const peak = all.reduce((m, x) => x.e.supports > m.e.supports ? x : m);
   put('trend-text', `From the 1960s to the 2020s, the number of residents rose from ${people(a.now)} to ${people(b.now)}. `
-    + `The number California could support went from ${people(a.supports)} to ${people(b.supports)}, `
+    + `The number California could support went from ${people(a.supports)} `
+    + (peak === all[0] || peak === all.at(-1) ? '' : `in the 1960s to ${people(peak.e.supports)} in the ${peak.d.id} and then `)
+    + `to ${people(b.supports)}${peak === all[0] || peak === all.at(-1) ? '' : ' in the 2020s'}, `
     + (state.california ? 'at California’s own footprint in each year.' : `at ${state.footprint.toFixed(1)} gha per person in every year.`));
 }
 
@@ -229,7 +232,7 @@ function render() {
     ? `That is with the settings below. About ${people(current.now)} people live there now.`
     : `That is with the settings below, on average from ${chosen.from} to ${chosen.to}. About ${people(current.now)} people lived there.`
       + (chosen.to > 2024 ? ' The figures for 2025 and 2026 are partly projected.' : '')
-      + (chosen.from < 1990 ? ' The figures for each region are rougher in this decade, because yearly land-cover maps start in 1985.' : ''));
+      + (chosen.from < 1990 ? ' The figures for each region are rougher in this decade, because yearly land-cover maps start in 1985 and forest surveys were few.' : ''));
   put('california', chosen.footprint.toFixed(1) + (period === 'now' ? ' California' : ` California in the ${period}`));
   put('t-ratio', times(current.load));
   put('n-ratio', `The population ${period === 'now' ? 'today' : 'of the ' + period} compared with what the state could support`);

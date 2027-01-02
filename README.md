@@ -24,6 +24,7 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 | `data/decades.js` | Average population and capacity of each region in each decade, and statewide figures for each year |
 | `data/shapes.js` | Map outlines |
 | `scripts/build_data.py` | Rebuilds the three data files (optional) |
+| `scripts/extract_forest_growth.py` | Works out forest growth by region from the Forest Service's plots (optional) |
 | `scripts/extract_history.py` | Works out past population and land cover by region from the census files and yearly maps (optional) |
 | `source-files/` | The input data, with its origins and terms |
 
@@ -31,18 +32,21 @@ It is a static site in plain HTML, CSS, and JavaScript, with no build step and n
 
 People supported = biological capacity x (1 - share reserved) / footprint per person
 
-- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.2. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates.
-- Cropland, forest, and grazing capacity is split among regions by the area of each type in the Annual National Land Cover Database for 2022: cultivated crops for cropland; forest and woody wetlands for forest; grassland, pasture and hay for grazing, with shrubland at a quarter of its area. **The weight for shrubland is an assumption.**
+- Statewide capacity by land type is for 2022, from Complexity Group's [California's Ecological Footprint](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) dashboard, version 2.16.2. It follows Global Footprint Network's 2013 method, uses yearly records of California's harvests, and corrects the 2013 figures for forest growth, the ocean shelf and inland water. Global Footprint Network has not reviewed these estimates. Two things differ from that dashboard:
+  - **Built-up land is left out**, of capacity and of the living standards. The national accounts count cities and roads as average cropland on both sides. That cancels out when the two are compared, but here it would add people that the land does not supply.
+  - **Forest counts at its measured growth**, which is growth less natural deaths. The national accounts hold growth the same in every year. The series is the "Forest with measured growth" column of the same workbook, which lists its sources.
+- Cropland and grazing capacity is split among regions by the area of each type in the Annual National Land Cover Database for 2022: cultivated crops for cropland; grassland, pasture and hay for grazing, with shrubland at a quarter of its area. **The weight for shrubland is an assumption.**
 - Fishing capacity, part of which comes from lakes and rivers, is split 40% Coast Range, 35% central coast, 25% Southern California coast. **This split is an assumption.**
-- Built-up land follows current population.
+- Forest capacity is split by net growth on the plots in each region, from the Forest Service's inventory (`source-files/forest_growth_by_region.csv`). "Today" lies between the inventories of 2021 and 2023, because there is none for 2022. Where forests lost more wood than they grew, forest counts as zero, and the loss comes off the other regions' forests in proportion, so that the regions add up to the state.
 - Population comes from the 2020 census. Each of 25,557 block groups goes to the ecoregion at its center of population. The counts follow each county's growth to July 2025, the latest county estimates from the Census Bureau, and are scaled to its estimate of 39,190,157 statewide (July 1, 2026).
-- The living-standard options are 2022 footprints per person: world 2.6, Germany 4.4 and United States 7.5 (2026 Edition of the national accounts), and California 6.0 (Complexity Group's estimate, which uses a different method and has an indicative range of 5.4 to 6.6). The fair global share, 1.5, is world biocapacity per person.
+- The living-standard options are 2022 footprints per person: world 2.5, Germany 4.2 and United States 7.4 (2026 Edition of the national accounts), and California 5.9 (Complexity Group's estimate, which uses a different method and has an indicative range of 5.3 to 6.5). The fair global share, 1.4, is world biocapacity per person. All are without built-up land. With it, they are 2.6, 4.4, 7.5, 6.0 and 1.5.
 
 ### Decades
 
 The steps above are for "Today", which sets the residents of July 2026 against the capacity of 2022. The decade buttons use averages instead. The 1960s are 1961 to 1969 and the 2020s are 2020 to 2026, of which 2025 and 2026 are partly projected.
 
 - **Statewide capacity, population and California's footprint** for each year come from version 2.16.2 of the Ecological Footprint dashboard. A decade's capacity is the average of its years. "California" under living standard is the decade's average footprint, to one decimal. In the trend chart it is each year's own footprint.
+- **Forest growth** by region is measured from the inventory of 2016 on. Before that, deaths by region are not recorded, so the split follows growth before deaths in the inventory of 2016. The growth of 2024 is used for 2025 and 2026.
 - **Land cover** uses the yearly maps of 1985 to 2025. Each decade uses all its maps. The 1960s, 1970s and 1980s use the maps of 1985 to 1989.
 - **Population by region** comes from seven censuses. Each region's share of the state changes evenly between them, and from 2020 to the 2026 estimate.
 
@@ -57,33 +61,57 @@ The copied divisions add up to the published total of every county in both years
 
 Residents divided by capacity, with the opening settings:
 
-| Ecoregion | 1960s | 1970s | 1980s | 1990s | 2000s | 2010s | 2020s |
-|---|---|---|---|---|---|---|---|
-| Southern California coast | 18 | 18 | 17 | 18 | 19 | 20 | 22 |
-| Central foothills and coastal mountains | 3.2 | 3.5 | 3.9 | 4.5 | 4.9 | 5.2 | 5.4 |
-| Mojave | 1.1 | 1.3 | 2.1 | 3.2 | 3.9 | 4.8 | 5.3 |
-| Sonoran | 0.6 | 0.7 | 0.9 | 1.2 | 1.6 | 1.8 | 1.9 |
-| Central Valley | 0.9 | 0.9 | 1.1 | 1.3 | 1.5 | 1.7 | 1.9 |
-| Southern California mountains | 0.2 | 0.2 | 0.3 | 0.3 | 0.4 | 0.6 | 0.6 |
-| Coast Range | 0.2 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.3 |
-| Central Basin and Range | 0.2 | 0.2 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| Sierra Nevada | 0.05 | 0.08 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 |
-| Eastern Cascades | 0.08 | 0.08 | 0.09 | 0.1 | 0.1 | 0.10 | 0.08 |
-| Cascades | 0.05 | 0.06 | 0.09 | 0.10 | 0.10 | 0.08 | 0.06 |
-| Klamath Mountains | 0.03 | 0.03 | 0.04 | 0.04 | 0.04 | 0.05 | 0.05 |
-| Northern Basin and Range | 0.05 | 0.05 | 0.05 | 0.05 | 0.06 | 0.05 | 0.04 |
+| Ecoregion | 1960s | 1970s | 1980s | 1990s | 2000s | 2010s | 2020s | Today |
+|---|---|---|---|---|---|---|---|---|
+| Southern California coast | 39 | 44 | 51 | 66 | 78 | 89 | 95 | 98 |
+| Central foothills and coastal mountains | 5.0 | 5.4 | 5.9 | 6.7 | 7.5 | 8.3 | 11 | 11 |
+| Mojave | 1.2 | 1.5 | 2.4 | 3.8 | 4.9 | 6.3 | 7.2 | 7.7 |
+| Southern California mountains | 1.1 | 1.4 | 1.8 | 1.9 | 1.8 | 2.4 | 4.3 | 4.6 |
+| Sierra Nevada | 0.08 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 2.2 | 3.6 |
+| Sonoran | 0.6 | 0.7 | 0.9 | 1.3 | 1.7 | 1.9 | 2.0 | 2.3 |
+| Central Valley | 0.9 | 0.9 | 1.1 | 1.4 | 1.6 | 1.7 | 1.9 | 2.1 |
+| Central Basin and Range | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.9 | 1.0 | 1.0 |
+| Klamath Mountains | 0.04 | 0.04 | 0.04 | 0.03 | 0.04 | 0.05 | 0.3 | 0.4 |
+| Coast Range | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| Eastern Cascades | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.1 |
+| Cascades | 0.06 | 0.07 | 0.08 | 0.07 | 0.07 | 0.07 | 0.09 | 0.07 |
+| Northern Basin and Range | 0.07 | 0.07 | 0.07 | 0.07 | 0.08 | 0.07 | 0.06 | 0.06 |
 
 ## Limits
 
 These are rough estimates, and any one region could be off by half or more. Differences in productivity within a land type, water limits, groundwater depletion, and trade are not included.
 
-The statewide capacity has an indicative range of 32 to 50 million gha around the estimate of 44.9 million. With the opening settings, that is about 8.7 to 13.4 million people around 12.1 million. Forest is counted as growing by the same amount every year, as in the national accounts. With the growth measured in 2022, capacity would be 32.6 million gha, enough for about 8.8 million people.
+The statewide capacity has an indicative range of 25 to 30 million gha around the estimate of 27.7 million. With the opening settings, that is about 7.0 to 8.5 million people around 7.8 million. The range combines possible errors of 10% for cropland (15% before 1976), 30% for grazing and fishing, and two standard errors for the measured forest growth. Before 2016 it uses 25% for forest, because the surveys of 1991 and 1994 differ by 20%. It does not cover the choice of method.
+
+Measured forest growth is thin before the national inventory. It rests on surveys for 1962, 1975, 1976, 1986, 1991 and 1994 and on an average for 2001 to 2015, with even change between them. Their methods differ, so part of the rise from the 1960s to the 1990s may not be real. The survey for 1991 leaves out hardwoods in National Forests. Several early surveys cover only timberland, but in the inventory of 2016 net growth on timberland (1,024 million cubic feet) was almost the same as on all forest land (1,029 million).
+
+Each inventory averages about ten years of plots, and each plot is measured twice about ten years apart. The figures therefore follow changes in the forests with a delay.
 
 The split among regions is rougher before the 1990s. Cultivated land on the Southern California coast shrank from 2.7% of the state's total in 1985 to 1.2% in 2025. If it was already shrinking before 1985, the page gives the coast too little capacity in the 1960s and 1970s, and the Central Valley too much. County tables of the farm census could test this, but the copies online could not be reached.
 
-## What changed in January 2027
+## Built-up land and forest growth, January 2027
 
-The statewide capacity now matches version 2.16.2 of the Ecological Footprint dashboard. With the opening settings, California could support about 12.1 million people. The page gave 10.2 million before.
+The page used to follow the national accounts on both points. This is the change for 2022, "Today":
+
+| Land type | Standard method (gha) | This page (gha) |
+|---|---|---|
+| Cropland | 13,896,799 | 13,896,799 |
+| Forest | 21,429,254 | 9,126,179 |
+| Grazing | 2,914,412 | 2,914,412 |
+| Fishing | 1,798,704 | 1,798,704 |
+| Built-up | 4,842,910 | left out |
+| **Total** | **44,882,079** | **27,736,093** |
+
+With the opening settings, California could support about 7.8 million people instead of 12.1 million. Capacity now rises until the 1990s and then falls. Before, it stayed between 10.9 and 12.8 million.
+
+Seven regions are over capacity today instead of five. The two new ones are the Sierra Nevada, whose forests lost more wood than they grew in the inventories of 2021, 2023 and 2024, and the Southern California mountains, whose forests did so in every inventory since 2016.
+
+## Earlier changes in January 2027
+
+The figures in this section are from before the change above.
+
+
+The statewide capacity was matched to version 2.16.2 of the Ecological Footprint dashboard. With the opening settings, California could then support about 12.1 million people. The page gave 10.2 million before.
 
 | Land type | 2022, before (gha) | 2022, now (gha) | Main reason |
 |---|---|---|---|
@@ -119,7 +147,7 @@ Residents divided by capacity, with the opening settings:
 | Klamath Mountains | 0.02 | 0.05 |
 | Northern Basin and Range | 0.01 | 0.04 |
 
-Five regions are over capacity, as before. On the map, the Mojave and the central foothills and coastal mountains move to the darkest color, over 5 times capacity.
+Five regions were over capacity, as before. On the map, the Mojave and the central foothills and coastal mountains moved to the darkest color, over 5 times capacity.
 
 ## Rebuild the data
 
@@ -133,6 +161,7 @@ The script reads everything it needs from `source-files/`. To redo the two extra
 - Ecoregion boundaries: US EPA Level III ecoregions, via the `tomroh/ecoregions` package (MIT)
 - Biocapacity: Complexity Group, [*California's Ecological Footprint, 1961 to 2026*](https://github.com/Complexity-Group/dashboard-california-ecological-footprint) (version 2.16.2, 2027), based on the method of Global Footprint Network, *The Ecological Footprint and Biocapacity of California* (2013)
 - National and world footprints: York University, FoDaFo and Global Footprint Network, [National Footprint and Biocapacity Accounts, 2026 Edition](https://data.footprintnetwork.org)
+- Forest growth by region: US Forest Service, [Forest Inventory and Analysis DataMart](https://apps.fs.usda.gov/fia/datamart/)
 - Land cover: US Geological Survey, [Annual National Land Cover Database](https://www.mrlc.gov/data), Collection 1.2, 2022, and the yearly maps of 1985 to 2025
 - Population: US Census Bureau, 2020 census [centers of population](https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/) and population estimates for [counties](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/) (2025) and [states](https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/) (2026). Earlier censuses are listed in `source-files/README.md`
 - State outlines: `us-atlas` (US Census Bureau)

@@ -1,0 +1,113 @@
+inventory_year,epa_code,ecoregion,net_growth_million_cubic_feet,natural_deaths_million_cubic_feet,standard_error_net_growth
+2016,0,California,1029.2,882.5,51.2
+2016,1,Coast Range,339.3,59.6,27.9
+2016,4,Cascades,166.0,87.9,18.8
+2016,5,Sierra Nevada,261.6,351.6,29.6
+2016,7,Central Valley,0.7,0.8,0.7
+2016,6,Central foothills and coastal mountains,52.3,42.8,8.2
+2016,8,Southern California mountains,-16.5,26.5,6.1
+2016,9,Eastern Cascades,26.6,19.0,5.0
+2016,13,Central Basin and Range,1.0,3.2,2.7
+2016,14,Mojave,-0.0,0.0,0.0
+2016,78,Klamath Mountains,197.8,291.0,32.8
+2016,80,Northern Basin and Range,0.3,0.0,0.2
+2016,81,Sonoran,0.0,0.0,0.0
+2016,85,Southern California coast,0.1,0.0,0.1
+2017,0,California,869.5,963.4,49.8
+2017,1,Coast Range,327.3,60.1,23.3
+2017,4,Cascades,151.9,86.9,15.5
+2017,5,Sierra Nevada,184.3,399.4,29.5
+2017,7,Central Valley,0.7,0.7,0.6
+2017,6,Central foothills and coastal mountains,39.9,54.4,10.0
+2017,8,Southern California mountains,-13.2,23.9,5.2
+2017,9,Eastern Cascades,24.7,16.5,3.8
+2017,13,Central Basin and Range,1.6,2.4,2.0
+2017,14,Mojave,-0.0,0.0,0.0
+2017,78,Klamath Mountains,152.0,319.1,32.7
+2017,80,Northern Basin and Range,0.3,0.0,0.2
+2017,81,Sonoran,0.0,0.0,0.0
+2017,85,Southern California coast,0.1,0.0,0.1
+2018,0,California,830.9,1001.7,47.0
+2018,1,Coast Range,347.8,64.4,22.9
+2018,4,Cascades,143.0,94.7,15.6
+2018,5,Sierra Nevada,145.5,432.1,28.4
+2018,7,Central Valley,0.6,0.6,0.5
+2018,6,Central foothills and coastal mountains,40.2,51.1,8.5
+2018,8,Southern California mountains,-13.6,23.4,4.8
+2018,9,Eastern Cascades,24.7,18.3,3.7
+2018,13,Central Basin and Range,1.3,2.4,1.9
+2018,14,Mojave,0.1,0.0,0.1
+2018,78,Klamath Mountains,141.1,314.5,29.4
+2018,80,Northern Basin and Range,0.3,0.0,0.2
+2018,81,Sonoran,0.0,0.0,0.0
+2018,85,Southern California coast,0.0,0.1,0.1
+2019,0,California,776.4,1035.9,45.7
+2019,1,Coast Range,350.1,60.5,20.9
+2019,4,Cascades,141.4,93.7,14.3
+2019,5,Sierra Nevada,127.0,444.0,27.5
+2019,7,Central Valley,1.0,0.7,0.6
+2019,6,Central foothills and coastal mountains,36.3,57.2,8.7
+2019,8,Southern California mountains,-11.9,21.8,4.5
+2019,9,Eastern Cascades,22.7,18.7,3.6
+2019,13,Central Basin and Range,1.3,2.2,1.7
+2019,14,Mojave,0.1,0.0,0.1
+2019,78,Klamath Mountains,108.2,337.1,29.5
+2019,80,Northern Basin and Range,0.2,0.0,0.1
+2019,81,Sonoran,0.0,0.0,0.0
+2019,85,Southern California coast,0.1,0.1,0.1
+2020,0,California,718.3,1079.4,43.7
+2020,1,Coast Range,345.1,60.6,19.5
+2020,4,Cascades,140.8,98.2,14.1
+2020,5,Sierra Nevada,88.7,470.6,27.1
+2020,7,Central Valley,0.8,0.7,0.6
+2020,6,Central foothills and coastal mountains,34.3,62.0,8.3
+2020,8,Southern California mountains,-12.5,22.5,4.2
+2020,9,Eastern Cascades,25.2,17.5,3.4
+2020,13,Central Basin and Range,1.1,2.0,1.5
+2020,14,Mojave,0.1,0.0,0.1
+2020,78,Klamath Mountains,94.2,345.0,27.1
+2020,80,Northern Basin and Range,0.2,0.0,0.1
+2020,81,Sonoran,0.3,0.0,0.3
+2020,85,Southern California coast,0.0,0.3,0.1
+2021,0,California,561.4,1199.1,47.1
+2021,1,Coast Range,348.7,56.4,19.6
+2021,4,Cascades,129.9,102.7,14.4
+2021,5,Sierra Nevada,-11.0,553.8,30.4
+2021,7,Central Valley,0.8,0.7,0.6
+2021,6,Central foothills and coastal mountains,26.6,68.5,8.6
+2021,8,Southern California mountains,-8.4,17.9,2.9
+2021,9,Eastern Cascades,26.5,16.0,3.3
+2021,13,Central Basin and Range,1.6,2.0,1.6
+2021,14,Mojave,0.1,0.0,0.1
+2021,78,Klamath Mountains,46.1,380.7,28.9
+2021,80,Northern Basin and Range,0.2,0.0,0.1
+2021,81,Sonoran,0.3,0.0,0.3
+2021,85,Southern California coast,0.0,0.3,0.1
+2023,0,California,363.9,1358.9,50.3
+2023,1,Coast Range,332.6,70.4,20.0
+2023,4,Cascades,110.7,119.4,15.4
+2023,5,Sierra Nevada,-101.4,626.5,33.1
+2023,7,Central Valley,0.8,0.7,0.6
+2023,6,Central foothills and coastal mountains,20.7,70.1,8.5
+2023,8,Southern California mountains,-10.0,17.9,4.2
+2023,9,Eastern Cascades,21.4,20.3,4.0
+2023,13,Central Basin and Range,0.3,2.7,1.6
+2023,14,Mojave,0.0,0.0,0.1
+2023,78,Klamath Mountains,-11.7,430.6,29.9
+2023,80,Northern Basin and Range,0.2,0.0,0.1
+2023,81,Sonoran,0.3,0.0,0.3
+2023,85,Southern California coast,-0.1,0.3,0.1
+2024,0,California,139.8,1538.8,54.1
+2024,1,Coast Range,323.0,77.0,20.3
+2024,4,Cascades,76.2,150.2,18.1
+2024,5,Sierra Nevada,-216.5,719.3,35.9
+2024,7,Central Valley,0.8,0.7,0.6
+2024,6,Central foothills and coastal mountains,14.0,73.6,8.4
+2024,8,Southern California mountains,-10.5,18.2,4.2
+2024,9,Eastern Cascades,18.6,22.8,4.3
+2024,13,Central Basin and Range,0.4,2.7,1.6
+2024,14,Mojave,0.0,0.0,0.1
+2024,78,Klamath Mountains,-66.6,474.0,31.2
+2024,80,Northern Basin and Range,0.1,0.0,0.1
+2024,81,Sonoran,0.3,0.0,0.3
+2024,85,Southern California coast,-0.1,0.3,0.1
