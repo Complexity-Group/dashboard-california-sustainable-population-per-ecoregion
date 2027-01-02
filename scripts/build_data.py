@@ -18,11 +18,17 @@ RAW = ROOT / "source-files"
 
 YEARS = range(1961, 2027)
 STATE_POPULATION = 39_190_157  # July 1, 2026 estimate
-# Statewide biocapacity in global hectares, 2022: the Results sheet of
-# source-files/California_Biocapacity_1961-2026.xlsx, from Complexity Group's Ecological Footprint
-# dashboard: https://github.com/Complexity-Group/dashboard-california-ecological-footprint
-BIOCAPACITY = {"cropland": 13_896_799, "forest": 21_429_254, "grazing": 2_914_412,
-               "fishing": 1_798_704, "built": 4_842_910}
+NOW = 2022  # year of the capacity used for "Today", the latest calculated from full records
+# Statewide biocapacity comes from the Results sheet of source-files/California_Biocapacity_1961-2026.xlsx,
+# from Complexity Group's Ecological Footprint dashboard:
+# https://github.com/Complexity-Group/dashboard-california-ecological-footprint
+# Two things differ from that dashboard. Built-up land is left out, of capacity and of the Footprint.
+# Forest counts at its measured growth, not at the same growth in every year.
+TYPES = ("cropland", "forest", "grazing", "fishing")
+# Possible error, as a share. Cropland, grazing and fishing as in the workbook
+ERROR = {"cropland": 0.10, "cropland before 1976": 0.15, "grazing": 0.30, "fishing": 0.30}
+# JUDGMENT: forest surveys before the national inventory differ in method. Those of 1991 and 1994 are 20% apart
+ERROR_OLD_SURVEYS = 0.25
 # ASSUMPTION: how fishing capacity divides among the coastal regions, in percent
 FISHING = {1: 40, 6: 35, 85: 25}
 # ASSUMPTION: weight given to shrubland, which is only partly productive for grazing
@@ -112,7 +118,7 @@ def population(regions):
 
 
 def land_cover(regions):
-    """Weighted area of cropland, forest and grazing land in each region, 2022 (Annual NLCD classes)."""
+    """Weighted area of cropland and grazing land in each region, 2022 (Annual NLCD classes)."""
     with rasterio.open(RAW / "land_cover_california.tif") as src:
         cover, tf = src.read(1), src.transform
     to_grid = projector(ALBERS, 5070)
@@ -124,7 +130,6 @@ def land_cover(regions):
     for code in regions:
         a = np.bincount(cover[zones == code], minlength=256) * cell_ha
         out[code] = {"cropland": a[82],                        # cultivated crops
-                     "forest": a[41] + a[42] + a[43] + a[90],  # forest and woody wetlands
                      "grazing": a[71] + a[81] + SHRUB * a[52]}  # grassland, pasture and hay, shrub
     return out
 
@@ -136,24 +141,68 @@ def land_cover_by_year():
         for r in csv.DictReader(f):
             out.setdefault(int(r["year"]), {})[int(r["epa_code"])] = {
                 "cropland": int(r["cultivated_crops_ha"]),
-                "forest": int(r["forest_ha"]) + int(r["woody_wetlands_ha"]),
                 "grazing": int(r["grassland_ha"]) + int(r["pasture_hay_ha"])
                 + SHRUB * int(r["shrubland_ha"])}
     return out
 
 
+def forest_growth():
+    """From the Forest Service's inventory, 2016 to 2024: {code: {year: net growth}}, {code: growth
+    before deaths in the first one} and {year: statistical error, two standard errors as a share}."""
+    net, error, gross = {}, {}, {}
+    with open(RAW / "forest_growth_by_region.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            year, code = int(r["inventory_year"]), int(r["epa_code"])
+            growth = float(r["net_growth_million_cubic_feet"])
+            net.setdefault(code, {})[year] = growth
+            gross.setdefault(code, growth + float(r["natural_deaths_million_cubic_feet"]))
+            if code == 0:
+                error[year] = 2 * float(r["standard_error_net_growth"])
+    state = net.pop(0)
+    gross.pop(0)
+    return state, net, gross, error
+
+
+def forest_shares():
+    """{year: {code: share of the state's forest capacity}}.
+
+    From 2016, by measured net growth. A region whose forests lost more wood than they grew gets
+    nothing, and its loss comes off the others in proportion, so that the regions add up to the state.
+    Before 2016, by growth before natural deaths, because deaths by region are not recorded."""
+    _, net, gross, _ = forest_growth()
+    out = {}
+    for y in YEARS:
+        v = {c: float(np.interp(y, list(n), list(n.values()))) for c, n in net.items()} \
+            if y >= min(net[1]) else gross
+        v = {c: max(0.0, x) for c, x in v.items()}
+        out[y] = {c: x / sum(v.values()) for c, x in v.items()}
+    return out
+
+
 def statewide_by_year():
     """Capacity by land type, its range, population and footprint per person for 1961 to 2026."""
+    measured, _, _, sampling = forest_growth()
     with open(RAW / "footprint_by_year.csv", encoding="utf-8", newline="") as f:
         footprint = {int(r["year"]): float(r["footprint_gha_per_person"]) for r in csv.DictReader(f)}
     book = openpyxl.load_workbook(RAW / "California_Biocapacity_1961-2026.xlsx", data_only=True)
     out = {}
     for r in book["Results"].iter_rows(values_only=True):
         if isinstance(r[0], int):
-            out[r[0]] = {"cropland": r[2] * 1e6, "grazing": r[3] * 1e6, "fishing": r[4] * 1e6,
-                         "forest": r[5] * 1e6, "built": r[6] * 1e6, "capacity": r[7] * 1e6,
-                         "people": r[8], "low": r[15] * r[8], "high": r[16] * r[8],
-                         "footprint": footprint[r[0]]}
+            year = r[0]
+            s = {"cropland": r[2] * 1e6, "grazing": r[3] * 1e6, "fishing": r[4] * 1e6,
+                 "forest": r[17] * 1e6}
+            capacity = sum(s.values())
+            if year >= min(measured):
+                growth = float(np.interp(year, list(measured), list(measured.values())))
+                forest_error = s["forest"] * float(np.interp(year, list(sampling), list(sampling.values()))) / growth
+            else:
+                forest_error = s["forest"] * ERROR_OLD_SURVEYS
+            crops = ERROR["cropland before 1976" if year < 1976 else "cropland"]
+            error = (sum((s[t] * ERROR[t]) ** 2 for t in ("grazing", "fishing"))
+                     + (s["cropland"] * crops) ** 2 + forest_error ** 2) ** 0.5
+            # Column 13 is built-up land per person, the same in the Footprint and in capacity
+            out[year] = {**s, "capacity": capacity, "people": r[8], "low": capacity - error,
+                         "high": capacity + error, "footprint": footprint[year] - r[13]}
     return out
 
 
@@ -172,28 +221,29 @@ def population_shares(today):
 def decades(regions, today):
     """Average residents and capacity of each region in each decade, and statewide yearly figures."""
     cover, state, share = land_cover_by_year(), statewide_by_year(), population_shares(today)
+    woods = forest_shares()
     assert list(state) == list(YEARS)
     out = []
     for start in range(1960, 2030, 10):
         years = [y for y in YEARS if start <= y < start + 10]
         # Before the first map, the pattern of 1985 to 1989
         mapped = [y for y in cover if start <= y < start + 10] or [y for y in cover if y < 1990]
-        area = {c: {t: sum(cover[y][c][t] for y in mapped) for t in ("cropland", "forest", "grazing")}
+        area = {c: {t: sum(cover[y][c][t] for y in mapped) for t in ("cropland", "grazing")}
                 for c in regions}
-        total = {t: sum(a[t] for a in area.values()) for t in ("cropland", "forest", "grazing")}
+        total = {t: sum(a[t] for a in area.values()) for t in ("cropland", "grazing")}
         mean = {k: sum(state[y][k] for y in years) / len(years) for k in state[years[0]]}
         rows = {}
         for c in regions:
             gha = sum(mean[t] * area[c][t] / total[t] for t in total)
             gha += mean["fishing"] * FISHING.get(c, 0) / 100
-            gha += sum(state[y]["built"] * share[y][c] for y in years) / len(years)
+            gha += sum(state[y]["forest"] * woods[y][c] for y in years) / len(years)
             rows[c] = {"people": round(sum(state[y]["people"] * share[y][c] for y in years) / len(years)),
                        "capacity_gha": round(gha)}
         assert abs(sum(r["capacity_gha"] for r in rows.values()) - mean["capacity"]) < 50
         out.append({"id": f"{start}s", "from": years[0], "to": years[-1],
                     "footprint": round(mean["footprint"], 2), "low_gha": round(mean["low"]),
                     "high_gha": round(mean["high"]), "regions": rows})
-    yearly = [[y, s["people"], round(s["capacity"]), s["footprint"]] for y, s in state.items()]
+    yearly = [[y, s["people"], round(s["capacity"]), round(s["footprint"], 4)] for y, s in state.items()]
     return out, yearly
 
 
@@ -221,13 +271,14 @@ def main():
     regions = load_regions()
     assert set(regions) == set(NAMES), "Expected California's 13 Level III ecoregions"
     people, cover = population(regions), land_cover(regions)
-    totals = {t: sum(c[t] for c in cover.values()) for t in ("cropland", "forest", "grazing")}
+    totals = {t: sum(c[t] for c in cover.values()) for t in ("cropland", "grazing")}
+    state, woods = statewide_by_year()[NOW], forest_shares()[NOW]
     rows = []
     for code, (epa_name, _) in regions.items():
         share = {t: 100 * cover[code][t] / totals[t] for t in totals}
         share["fishing"] = FISHING.get(code, 0)
-        share["built"] = 100 * people[code] / STATE_POPULATION
-        gha = {f"{t}_gha": round(BIOCAPACITY[t] * share[t] / 100) for t in BIOCAPACITY}
+        share["forest"] = 100 * woods[code]
+        gha = {f"{t}_gha": round(state[t] * share[t] / 100) for t in TYPES}
         rows.append({"region": NAMES[code], "epa_code": code, "epa_name": epa_name,
                      "people_now": round(people[code]), **gha, "capacity_gha": sum(gha.values())})
     (ROOT / "data").mkdir(exist_ok=True)
@@ -236,7 +287,7 @@ def main():
     by_decade, yearly = decades(regions, people)
     (ROOT / "data/decades.js").write_text(
         "window.DECADES = [\n" + ",\n".join(json.dumps(d) for d in by_decade) + "\n];\n"
-        "// Year, residents, capacity in global hectares, California's footprint per person\n"
+        "// Year, residents, capacity in global hectares, California's footprint per person without built-up land\n"
         "window.YEARLY = [\n" + ",\n".join(json.dumps(r) for r in yearly) + "\n];\n")
     print(f"Wrote {len(rows)} regions")
 
